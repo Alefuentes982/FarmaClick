@@ -84,10 +84,10 @@ export default function Dashboard() {
   return (
     <>
       <PageHeader title="Dashboard" />
-      <Filtros titulo="Período y sucursal">
+      <Filtros titulo="Período y sucursal" siempreVisible>
         <div className="d-flex flex-wrap align-items-center gap-2">
           <FiltroFechas desde={fechas.desde} hasta={fechas.hasta} onChange={setFechas} />
-          <span className="vr d-none d-md-inline" />
+          <span className="vr d-none d-lg-inline" />
           <select className="form-select form-select-sm w-auto" value={sucursal} onChange={(e) => setSucursal(e.target.value)} aria-label="Sucursal">
             <option value="">Todas las sucursales</option>
             {catalogos.data?.sucursales.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}

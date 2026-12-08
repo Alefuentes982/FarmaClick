@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1040" viewBox="0 0 1900 1040"><defs>
+<filter id="sh" x="-5%" y="-5%" width="115%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.13"/></filter>
+<linearGradient id="g_azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FD"/><stop offset="1" stop-color="#D2E4FA"/></linearGradient>
+<linearGradient id="g_naranjo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E0"/><stop offset="1" stop-color="#FFDDB8"/></linearGradient>
+<linearGradient id="g_verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F6EC"/><stop offset="1" stop-color="#CDEEDB"/></linearGradient>
+<linearGradient id="g_morado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EBFB"/><stop offset="1" stop-color="#E2D2F4"/></linearGradient>
+<linearGradient id="g_amarillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D6"/><stop offset="1" stop-color="#FFEDA0"/></linearGradient>
+<linearGradient id="g_gris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F4"/></linearGradient>
+<linearGradient id="g_rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1EE"/><stop offset="1" stop-color="#FFD9D2"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3864"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B52AB"/></marker>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#C9D2E2"/></pattern></defs>
+<rect width="1900" height="1040" fill="#F5F7FB"/><rect width="1900" height="1040" fill="url(#dots)" opacity="0.5"/>
+<text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1F3864" text-anchor="start" font-weight="bold">FarmaClick · Operación, respaldo y monitoreo</text>
+<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Procedimientos que mantienen producción disponible a costo cero (workflows de FPrueba y runbooks de deploy/runbooks) · estado al 25-11-2026 (v1.0.0)</text>
+<rect x="40" y="95" width="820" height="260" rx="22" fill="#E6F6EC" fill-opacity="0.6" stroke="#2E9E5F" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="64" y="123" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2E9E5F" text-anchor="start" font-weight="bold">① Mantener activo (implementado)</text>
+<text x="64" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Evita la pausa de Supabase y la recuperación de VM ociosas</text>
+<rect x="70" y="170" width="220" height="150" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="83" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«workflow»</text>
+<text x="83" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">GitHub Actions</text>
+<text x="83" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">mantener-activo.yml</text>
+<text x="83" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cron 17 9 */3 * *</text>
+<text x="83" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">workflow_dispatch manual</text>
+<rect x="350" y="170" width="210" height="150" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="363" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«endpoint»</text>
+<text x="363" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Balanceador + API</text>
+<text x="363" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">GET /api/health/db</text>
+<text x="363" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">dev y prod</text>
+<text x="363" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">responde { ok: true }</text>
+<rect x="620" y="170" width="210" height="150" rx="12" fill="url(#g_verde)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="633" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«base»</text>
+<text x="633" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">PostgreSQL</text>
+<text x="633" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">SELECT 1</text>
+<text x="633" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Transaction pooler</text>
+<text x="633" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">TCP 6543</text>
+<path d="M290,245 L350,245" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M560,245 L620,245" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="1040" y="95" width="820" height="260" rx="22" fill="#FFF1EE" fill-opacity="0.6" stroke="#C74634" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1064" y="123" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C74634" text-anchor="start" font-weight="bold">② Monitoreo y costo</text>
+<text x="1064" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Implementado: health check y aviso del certificado · propuesto: alarmas y presupuesto</text>
+<rect x="1070" y="170" width="230" height="150" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1083" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«OCI · implementado»</text>
+<text x="1083" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Health check</text>
+<text x="1083" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">balanceador → :80/healthz</text>
+<text x="1083" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">estado OK / Critical</text>
+<text x="1083" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">error logs (OCI Logging)</text>
+<rect x="1340" y="170" width="230" height="150" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1353" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«workflow · implementado»</text>
+<text x="1353" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Aviso de certificado</text>
+<text x="1353" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">vigilar-certificado.yml</text>
+<text x="1353" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">a diario; falla y avisa por</text>
+<text x="1353" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">correo con &lt; 21 días</text>
+<rect x="1610" y="170" width="220" height="150" rx="12" fill="url(#g_amarillo)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1623" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«propuesto»</text>
+<text x="1623" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Alarmas y presupuesto</text>
+<text x="1623" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">OCI Monitoring (CPU,</text>
+<text x="1623" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">memoria, backend Critical)</text>
+<text x="1623" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Budget USD 1 con alerta</text>
+<path d="M1300,245 L1340,245" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M1570,245 L1610,245" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="560" y="410" width="780" height="210" rx="12" fill="url(#g_naranjo)" stroke="#D9822B" stroke-width="1.6" filter="url(#sh)"/>
+<text x="573" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«entorno»</text>
+<text x="573" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Producción en funcionamiento</text>
+<text x="573" y="462" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Worker de Cloudflare (farmaclick.farmacia-medifarm.workers.dev) → balanceador HTTPS</text>
+<text x="573" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">→ VM farmaclick-prod (E2.1.Micro): contenedores web y api · Supabase farmaclick-prod (base, Auth, Storage)</text>
+<text x="573" y="490" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Plan gratuito de Supabase: sin respaldos descargables; pausa tras 7 días sin actividad.</text>
+<text x="573" y="504" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Cambios: runbook paso-a-produccion.md (respaldo, revisar-migraciones.sql, PR develop → main).</text>
+<text x="573" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Actualizaciones del sistema operativo: runbook reinicio-vm.md (dev primero; última: 23-11-2026).</text>
+<text x="573" y="532" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Versiones: runbook publicar-version.md (package.json, CHANGELOG, etiqueta y Release); v1.0.0 el 25-11-2026.</text>
+<path d="M450,355 C450,390 600,400 640,410" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ar2)"/>
+<path d="M1450,355 C1450,390 1300,400 1260,410" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ar2)"/>
+<path d="M700,620 C700,660 500,670 450,690" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ar2)"/>
+<path d="M1200,620 C1200,660 1400,670 1450,690" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ar2)"/>
+<rect x="40" y="690" width="820" height="320" rx="22" fill="#EAF2FD" fill-opacity="0.6" stroke="#2F6DB5" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="64" y="718" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2F6DB5" text-anchor="start" font-weight="bold">③ Respaldo de producción (HU-59, implementado)</text>
+<text x="64" y="736" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">respaldo-prod.yml: domingos 04:23 y a mano antes de cada paso a producción</text>
+<rect x="70" y="770" width="220" height="200" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="83" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«workflow»</text>
+<text x="83" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">GitHub Actions</text>
+<text x="83" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">respaldo-prod.yml</text>
+<text x="83" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">secretos:</text>
+<text x="83" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PROD_DB_URL_RESPALDO</text>
+<text x="83" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">RESPALDO_CLAVE</text>
+<text x="83" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">(última: 25-11, antes de la v1.0)</text>
+<rect x="350" y="770" width="210" height="200" rx="12" fill="url(#g_verde)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="363" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«origen»</text>
+<text x="363" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Supabase prod</text>
+<text x="363" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Session pooler</text>
+<text x="363" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">TCP 5432 (IPv4)</text>
+<text x="363" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">usuario postgres.&lt;ref&gt;</text>
+<text x="363" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">pg_dump del esquema</text>
+<text x="363" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">public</text>
+<rect x="620" y="770" width="210" height="200" rx="12" fill="url(#g_amarillo)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="633" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«destino»</text>
+<text x="633" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Artefacto cifrado</text>
+<text x="633" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">AES-256 (repositorio</text>
+<text x="633" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">público: nunca en claro)</text>
+<text x="633" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">se guarda 35 días</text>
+<text x="633" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">restaurar-respaldo.sh</text>
+<text x="633" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">(restauración probada)</text>
+<path d="M290,870 L350,870" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M560,870 L620,870" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="1040" y="690" width="820" height="320" rx="22" fill="#FFF8D6" fill-opacity="0.6" stroke="#B89B00" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1064" y="718" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#B89B00" text-anchor="start" font-weight="bold">④ Renovar el certificado HTTPS (cada ~60 días)</text>
+<text x="1064" y="736" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Próximo: 15-12-2026 · vence aprox. 12-01-2027 · runbook certificado-https.md</text>
+<rect x="1070" y="770" width="230" height="200" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1083" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«automático»</text>
+<text x="1083" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">acme.sh (VM prod)</text>
+<text x="1083" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">renueva solo los archivos</text>
+<text x="1083" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">DNS-01 con DuckDNS</text>
+<text x="1083" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">deploy/renovar-</text>
+<text x="1083" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">certificado.sh</text>
+<text x="1083" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">genera .cer, ca.cer, .key</text>
+<rect x="1340" y="770" width="230" height="200" rx="12" fill="url(#g_rojo)" stroke="#C74634" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1353" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«manual»</text>
+<text x="1353" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">OCI · Certificates</text>
+<text x="1353" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">lb-farmaclick-prod →</text>
+<text x="1353" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Add certificate</text>
+<text x="1353" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cert-farmaclick-AAAA-MM</text>
+<text x="1353" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">(se pegan los</text>
+<text x="1353" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">tres archivos)</text>
+<rect x="1610" y="770" width="220" height="200" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1623" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«manual»</text>
+<text x="1623" y="805" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Listener https</text>
+<text x="1623" y="822" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Edit → certificado</text>
+<text x="1623" y="836" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">nuevo → Save</text>
+<text x="1623" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">borrar el anterior</text>
+<text x="1623" y="864" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">verificar con</text>
+<text x="1623" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">vigilar-certificado.yml</text>
+<path d="M1300,870 L1340,870" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M1570,870 L1610,870" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/></svg>

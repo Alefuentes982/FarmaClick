@@ -1,0 +1,45 @@
+# Escaneo pasivo de OWASP ZAP sobre la tienda y el sistema de producción (HU-58). Solo navega y observa: no ataca.
+# Dónde: en tu computador, con Docker Desktop abierto, desde la carpeta pruebas/seguridad del repositorio.
+#   Git Bash:    MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/zap/wrk" -t ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -autorun /zap/wrk/plan_zap.yaml
+#   (MSYS_NO_PATHCONV=1 evita que Git Bash convierta /zap/wrk en una ruta de Windows)
+# Resultado: reporte_zap.html y reporte_zap.json en esta misma carpeta (no se suben al repositorio: ver .gitignore).
+env:
+  contexts:
+  - name: farmaclick-prod
+    urls:
+    - https://farmaclick-medifarm.duckdns.org
+    includePaths:
+    - https://farmaclick-medifarm.duckdns.org.*
+    excludePaths:
+    - .*/api/tienda/pagos/.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: passiveScan-config
+  parameters:
+    maxAlertsPerRule: 10
+    enableTags: false
+- type: spider
+  parameters:
+    url: https://farmaclick-medifarm.duckdns.org/tienda
+    maxDuration: 2
+- type: spider
+  parameters:
+    url: https://farmaclick-medifarm.duckdns.org/
+    maxDuration: 1
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 0
+- type: report
+  parameters:
+    template: traditional-html
+    reportDir: /zap/wrk/
+    reportFile: reporte_zap.html
+    reportTitle: FarmaClick - escaneo pasivo de seguridad
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk/
+    reportFile: reporte_zap.json
+    reportTitle: FarmaClick - escaneo pasivo de seguridad

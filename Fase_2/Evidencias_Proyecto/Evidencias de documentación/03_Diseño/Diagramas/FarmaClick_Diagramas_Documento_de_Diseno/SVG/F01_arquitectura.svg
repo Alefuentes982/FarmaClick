@@ -20,11 +20,11 @@
 </defs>
 <rect width="1900" height="1020" fill="url(#bg)"/><rect width="1900" height="1020" fill="url(#dots)" opacity="0.5"/>
 <text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1F3864" text-anchor="start" font-weight="bold">FarmaClick · Arquitectura de la solución</text>
-<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Arquitectura en capas: cliente web (SPA), API REST modular y base de datos gestionada, empaquetadas en contenedores Docker</text>
+<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Arquitectura en capas: módulo administrativo y tienda en línea (SPA), API REST modular y base de datos gestionada, en contenedores Docker · estado al 23-11-2026</text>
 <rect x="40" y="95" width="270" height="700" rx="26" fill="#FFFFFF" fill-opacity="0.55" stroke="#6B7280" stroke-width="1.8" filter="url(#sh2)"/>
 <rect x="40" y="95" width="270" height="58" rx="26" fill="#6B7280"/><rect x="40" y="125" width="270" height="28" fill="#6B7280"/>
 <text x="175.0" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">USUARIOS</text>
-<text x="175.0" y="143" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle">personal de MediFarm</text>
+<text x="175.0" y="143" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle">personal de MediFarm y clientes</text>
 <rect x="350" y="95" width="330" height="700" rx="26" fill="#EAF2FD" fill-opacity="0.55" stroke="#2F6DB5" stroke-width="1.8" filter="url(#sh2)"/>
 <rect x="350" y="95" width="330" height="58" rx="26" fill="#2F6DB5"/><rect x="350" y="125" width="330" height="28" fill="#2F6DB5"/>
 <text x="515.0" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">PRESENTACIÓN</text>
@@ -61,10 +61,6 @@
 <text x="75" y="545" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Bodega</text>
 <text x="75" y="561.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">catálogo, compras, inventario</text>
 <text x="75" y="574.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">navegador web</text>
-<text x="62" y="640" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Permisos por módulo (rol_permiso)</text>
-<text x="62" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">leídos en cada solicitud.</text>
-<text x="62" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Reglas especiales por rol en</text>
-<text x="62" y="682" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">core/roles.js y frontend/src/roles.js.</text>
 <rect x="372" y="180" width="286" height="120" rx="12" fill="url(#g_pres)" stroke="#2F6DB5" stroke-width="1.6" filter="url(#sh)"/>
 <text x="385" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«frontend»</text>
 <text x="385" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">SPA React 19 + Vite 8</text>
@@ -73,12 +69,12 @@
 <text x="385" y="258.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">api.js: fetch con token Bearer</text>
 <rect x="372" y="320" width="286" height="160" rx="12" fill="url(#g_pres)" stroke="#2F6DB5" stroke-width="1.6" filter="url(#sh)"/>
 <text x="385" y="340" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«módulos»</text>
-<text x="385" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">10 módulos de pantalla</text>
+<text x="385" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">12 módulos + tienda en línea</text>
 <text x="385" y="371.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">usuarios · proveedores · productos</text>
 <text x="385" y="384.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">órdenes de compra · inventario</text>
 <text x="385" y="398.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">pedidos · caja (POS) · devoluciones</text>
-<text x="385" y="411.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cuadratura · dashboard</text>
-<text x="385" y="425.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cada uno declara nav, rutas y permiso</text>
+<text x="385" y="411.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cuadratura · dashboard · despacho</text>
+<text x="385" y="425.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">tienda/: catálogo, carrito, checkout</text>
 <rect x="372" y="500" width="286" height="110" rx="12" fill="url(#g_pres)" stroke="#2F6DB5" stroke-width="1.6" filter="url(#sh)"/>
 <text x="385" y="520" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Componentes compartidos</text>
 <text x="385" y="536.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">BuscadorProducto · PanelPago</text>
@@ -99,10 +95,10 @@
 <text x="755" y="258.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">exigeModulo · rate limit · CORS · errores → HTTP</text>
 <rect x="742" y="320" width="426" height="175" rx="12" fill="url(#g_app)" stroke="#D9822B" stroke-width="1.6" filter="url(#sh)"/>
 <text x="755" y="340" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«módulos»</text>
-<text x="755" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">11 módulos de negocio</text>
+<text x="755" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">13 módulos de negocio</text>
 <text x="755" y="371.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">auth · usuarios · proveedores · productos</text>
 <text x="755" y="384.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">ordenes-compra · inventario · pedidos · pos</text>
-<text x="755" y="398.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">devoluciones · cuadratura · dashboard</text>
+<text x="755" y="398.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">devoluciones · cuadratura · dashboard · despacho · tienda</text>
 <text x="755" y="411.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">cada uno: routes.js · servicio.js · esquemas.js (zod)</text>
 <text x="755" y="425.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">y pruebas *.test.js (node --test)</text>
 <rect x="742" y="515" width="205" height="150" rx="12" fill="url(#g_app)" stroke="#D9822B" stroke-width="1.6" filter="url(#sh)"/>
@@ -125,7 +121,7 @@
 <text x="1265" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«identidad»</text>
 <text x="1265" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Supabase Auth</text>
 <text x="1265" y="231.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">correo y contraseña · JWT</text>
-<text x="1265" y="244.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">sin registro libre</text>
+<text x="1265" y="244.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">personal y clientes (correo confirmado)</text>
 <rect x="1252" y="300" width="286" height="95" rx="12" fill="url(#g_data)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1265" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«conexión»</text>
 <text x="1265" y="335" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Transaction pooler</text>
@@ -134,18 +130,20 @@
 <rect x="1252" y="415" width="286" height="230" rx="12" fill="url(#g_data)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1265" y="435" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«base de datos»</text>
 <text x="1265" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">PostgreSQL 16</text>
-<text x="1265" y="466.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">39 tablas · 2 vistas · migraciones 001–010</text>
+<text x="1265" y="466.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">44 tablas · 3 vistas · migraciones 001–022</text>
 <text x="1265" y="479.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">reglas en funciones SECURITY DEFINER</text>
 <text x="1265" y="493.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">triggers: precios, totales, stock, PMP</text>
 <text x="1265" y="506.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">auditoría inmutable (kardex, devoluciones,</text>
 <text x="1265" y="520.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">  revisiones, correcciones, observaciones)</text>
-<text x="1265" y="533.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">RLS: solo app_backend (p_backend_all)</text>
+<text x="1265" y="533.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">RLS en las 44 tablas: solo app_backend</text>
 <text x="1265" y="547.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">pg_cron: liberar reservas · baja vencidos</text>
 <text x="1265" y="560.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">  · cierre automático</text>
 <rect x="1252" y="665" width="286" height="105" rx="12" fill="url(#g_data)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1265" y="685" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Dos proyectos</text>
 <text x="1265" y="701.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">farmaclick-dev · farmaclick-prod</text>
 <text x="1265" y="714.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">São Paulo · plan gratuito</text>
+<text x="1265" y="728.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Storage: bucket público de fotos</text>
+<text x="1265" y="741.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">de productos (subida por la API)</text>
 <rect x="1622" y="180" width="216" height="110" rx="12" fill="url(#g_ext)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1635" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Gmail SMTP</text>
 <text x="1635" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">TCP 587 STARTTLS</text>
@@ -161,8 +159,8 @@
 <rect x="1622" y="550" width="216" height="120" rx="12" fill="url(#g_ext)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1635" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Webpay Plus</text>
 <text x="1635" y="586.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Transbank</text>
-<text x="1635" y="599.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">tienda en línea</text>
-<text x="1635" y="613.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">(Sprint 6)</text>
+<text x="1635" y="599.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">pago, anulación y reembolso</text>
+<text x="1635" y="613.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">ambiente de integración</text>
 <path d="M288,320 L372,320" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
 <rect x="302.75" y="272.0" width="54.5" height="36" rx="18.0" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh2)"/>
 <text x="330" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">HTTPS</text>
@@ -192,8 +190,9 @@
 <path d="M344,925 L364,925" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar2)"/>
 <rect x="364" y="880" width="280" height="90" rx="12" fill="url(#g_ci)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
 <text x="377" y="900" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">GitHub</text>
-<text x="377" y="916.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">repositorio público</text>
-<text x="377" y="929.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">develop → dev · main → prod</text>
+<text x="377" y="916.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">FPrueba: desarrollo, PR y CI/CD</text>
+<text x="377" y="929.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">FarmaClick: versiones publicadas</text>
+<text x="377" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">ramas por historia → develop → main</text>
 <path d="M644,925 L664,925" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar2)"/>
 <rect x="664" y="880" width="280" height="90" rx="12" fill="url(#g_ci)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
 <text x="677" y="900" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">GitHub Actions</text>
@@ -213,4 +212,15 @@
 <rect x="1564" y="880" width="280" height="90" rx="12" fill="url(#g_ci)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1577" y="900" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Supabase</text>
 <text x="1577" y="916.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">base y Auth gestionadas</text>
-<text x="1577" y="929.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">migraciones manuales</text></svg>
+<text x="1577" y="929.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">migraciones manuales</text><rect x="62" y="630" width="226" height="95" rx="12" fill="url(#g_pres)" stroke="#2F6DB5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="75" y="650" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«rol»</text>
+<text x="75" y="665" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Cliente de la tienda</text>
+<text x="75" y="681" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">catálogo, carrito y pago Webpay</text>
+<text x="75" y="694.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Mis pedidos · retiro o despacho</text>
+<text x="75" y="708.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">navegador web o celular</text>
+<rect x="1622" y="690" width="216" height="85" rx="12" fill="url(#g_ext)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1635" y="710" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Cloudflare Worker</text>
+<text x="1635" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">acceso público con HTTPS</text>
+<text x="1635" y="739.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">reenvía a producción con</text>
+<text x="1635" y="753.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">la IP real del cliente</text>
+</svg>

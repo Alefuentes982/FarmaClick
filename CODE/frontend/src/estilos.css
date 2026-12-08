@@ -25,13 +25,51 @@ main.container { padding-top: 0.25rem; }
 }
 .fc-logo { height: 36px; width: auto; display: block; flex-shrink: 0; }
 .fc-topbar-usuario { min-width: 0; margin-left: 1rem; }
-@media (max-width: 575.98px) { .fc-logo { height: 28px; } }
+/* Usuario y rol: en una línea en pantallas anchas; en el celular, el nombre arriba y el rol abajo (HU-97). */
+.fc-usuario { display: flex; align-items: baseline; gap: 0.35rem; min-width: 0; font-size: 0.875rem; line-height: 1.2; }
+.fc-usuario-nombre { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fc-usuario-rol { color: var(--fc-suave); white-space: nowrap; }
+.fc-usuario-rol::before { content: "· "; }
+@media (max-width: 575.98px) {
+  .fc-logo { height: 28px; }
+  .fc-topbar-usuario { margin-left: 0.75rem; }
+  .fc-usuario { flex-direction: column; align-items: flex-end; gap: 0; text-align: right; }
+  .fc-usuario-nombre { max-width: 100%; }
+  .fc-usuario-rol { font-size: 0.75rem; }
+  .fc-usuario-rol::before { content: none; }
+}
 .fc-logo-login { height: auto; width: 100%; max-width: 300px; display: block; margin: 0 auto 0.75rem; }
 .fc-nav { background: var(--fc-superficie); border-bottom: 1px solid var(--fc-borde); box-shadow: var(--fc-sombra); margin-bottom: 1.5rem; }
 .fc-nav .fc-nav-lista { display: flex; flex-wrap: wrap; gap: 0 0.1rem; }
 .fc-nav .nav-link { color: #4b5563; padding: 0.65rem 0.6rem; font-size: 0.9rem; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; }
 .fc-nav .nav-link:hover { color: var(--fc-primario); background: #f5f8ff; }
 .fc-nav .nav-link.active { color: var(--fc-primario); border-bottom-color: var(--fc-primario); font-weight: 600; }
+/* Celular y tablet (bajo 992 px): botón de tres líneas en la cabecera y los módulos en un menú desplegable, en una
+   columna con filas cómodas para el dedo, sobre el contenido (HU-97). En escritorio se ve la barra de siempre. */
+.fc-hamburguesa { border: 1px solid var(--fc-borde); padding: 0.2rem 0.55rem; font-size: 1.35rem; line-height: 1; color: var(--fc-texto); flex-shrink: 0; }
+.fc-hamburguesa:hover, .fc-hamburguesa[aria-expanded="true"] { background: #f5f8ff; color: var(--fc-primario); }
+.fc-modulo-actual { font-weight: 600; font-size: 0.95rem; color: var(--fc-suave); border-left: 1px solid var(--fc-borde); padding-left: 0.6rem; min-width: 0; }
+.fc-menu-usuario { display: none; }
+@media (max-width: 991.98px) {
+  .fc-topbar { position: relative; z-index: 1031; }
+  .fc-nav { display: none; position: absolute; left: 0; right: 0; z-index: 1030; margin: 0; box-shadow: 0 12px 24px rgba(16, 24, 40, 0.18); }
+  .fc-nav.abierto { display: block; max-height: calc(100vh - 60px); overflow-y: auto; }
+  .fc-nav .container { padding: 0.35rem 0 0.5rem; }
+  .fc-nav .fc-nav-lista { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .fc-nav .nav-link { padding: 0.8rem 1.25rem; font-size: 1rem; border-bottom: 0; border-left: 4px solid transparent; }
+  .fc-nav .nav-link i { width: 1.6rem; display: inline-block; }
+  .fc-nav .nav-link.active { border-left-color: var(--fc-primario); background: #f5f8ff; }
+  .fc-menu-fondo { position: fixed; inset: 0; z-index: 1029; background: rgba(16, 24, 40, 0.35); }
+  main.container { padding-top: 1rem; }
+}
+@media (max-width: 575.98px) {
+  /* En el celular el usuario y "Salir" pasan al final del menú: en la cabecera quedan el botón, el logo y el módulo. */
+  .fc-topbar-usuario { display: none !important; }
+  .fc-menu-usuario {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin-top: 0.35rem; padding: 0.75rem 1.25rem 0.25rem; border-top: 1px solid var(--fc-borde); font-size: 0.9rem;
+  }
+}
 
 /* ---- Encabezado de página ---- */
 .fc-pagina-cabecera {
@@ -124,4 +162,137 @@ form.fc-formulario { background: var(--fc-superficie); border: 1px solid var(--f
    en vez de quedar recortada por el desplazamiento horizontal. En pantallas chicas se mantiene el desplazamiento. */
 @media (min-width: 768px) {
   .table-responsive.fc-tabla-buscador { overflow: visible; }
+}
+
+/* ---- Celular (HU-97) ---- */
+@media (max-width: 575.98px) {
+  main.container { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .fc-pagina-titulo { font-size: 1.35rem; }
+  .fc-filtros { padding: 0.75rem; }
+  /* Selectores de filtro que en escritorio van a su ancho: en el celular, a todo el ancho. */
+  .fc-filtros .form-select.w-auto, .fc-filtros .form-control.w-auto { width: 100% !important; }
+  .fc-filtros .d-flex.align-items-center:has(> .form-select.w-auto) { flex-wrap: wrap; }
+  .nav-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs .nav-link { white-space: nowrap; }
+}
+
+/* Filtro de fechas (HU-97): en escritorio todo en una fila; en el celular, "Desde" y "Hasta" uno bajo el otro con
+   la fecha a todo el ancho, "Buscar" a todo el ancho y los atajos repartidos en una fila. */
+.fc-ff, .fc-ff-campos, .fc-ff-atajos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+@media (max-width: 575.98px) {
+  .fc-ff { width: 100%; }
+  .fc-ff-campos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 0.6rem; width: 100%; }
+  .fc-ff-campos .form-control { width: 100% !important; }
+  .fc-ff-campos .btn { grid-column: 1 / -1; }
+  .fc-ff-atajos { width: 100%; flex-wrap: nowrap; }
+  .fc-ff-atajos .btn { flex: 1 1 0; white-space: nowrap; padding-left: 0.25rem; padding-right: 0.25rem; }
+  .fc-ff-error { width: 100%; }
+}
+
+/* Caja: último producto agregado a la venta (HU-98). En escritorio, foto grande bajo el buscador; en el celular,
+   una franja con la foto chica para no empujar la venta hacia abajo. */
+.fc-ultimo-cuerpo { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
+.fc-ultimo-foto { width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border-radius: 0.5rem; }
+.fc-ultimo-foto img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.fc-ultimo-dibujo { width: 46%; height: 82%; }
+@media (max-width: 991.98px) {
+  .fc-ultimo-cuerpo { flex-direction: row; text-align: left; }
+  .fc-ultimo-foto { width: 84px; height: 84px; flex-shrink: 0; border: 1px solid var(--fc-borde); }
+  .fc-ultimo-dibujo { width: 70%; height: 80%; }
+  .fc-ultimo-datos { min-width: 0; }
+}
+/* Barra del turno de la caja (HU-97). En escritorio, los botones en línea como siempre. Bajo 768 px: una sola línea
+   con caja, ventas del turno y el botón ☰; las acciones se despliegan en un menú a todo el ancho de la barra. */
+.fc-pos-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+@media (min-width: 768px) { .fc-pos-menu { gap: 1rem; } }
+@media (max-width: 767.98px) {
+  .fc-pos-barra { position: relative; flex-wrap: nowrap !important; padding: 0.6rem 0.75rem !important; }
+  .fc-pos-caja { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc-pos-acciones { flex-shrink: 0; }
+  .fc-pos-resumen { white-space: nowrap; font-size: 0.9rem; }
+  .fc-pos-menu-boton { font-size: 1.2rem; line-height: 1; padding: 0.15rem 0.5rem; }
+  .fc-pos-menu {
+    display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1030;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--fc-superficie); border: 1px solid var(--fc-borde); border-radius: 0.6rem;
+    box-shadow: 0 12px 24px rgba(16, 24, 40, 0.18); padding: 0.35rem 0;
+  }
+  .fc-pos-menu.abierto { display: flex; }
+  .fc-pos-menu .btn {
+    border: 0; border-radius: 0; text-align: left; padding: 0.8rem 1.1rem; font-size: 1rem;
+    display: flex; align-items: center; gap: 0.35rem; background: transparent;
+  }
+  .fc-pos-menu .btn:hover, .fc-pos-menu .btn:focus { background: #f5f8ff; }
+  .fc-pos-menu .btn-warning { color: #8a5a00; font-weight: 600; border-top: 1px solid var(--fc-borde); margin-top: 0.25rem; }
+  .fc-pos-menu .btn-outline-danger { color: var(--bs-danger, #dc3545); }
+}
+
+/* ---- Tablas apiladas en el celular (HU-97) ----
+   Bajo 576 px cada fila de un listado es una tarjeta: la primera columna como título y el resto como pares
+   "COLUMNA  valor". Las etiquetas las pone components/tablasApiladas.js. Las tablas angostas que no van dentro de
+   .table-responsive (carrito de la caja, cierre de turno) se dejan como tabla. */
+@media (max-width: 575.98px) {
+  .table-responsive:has(> .fc-apilada) { overflow: visible; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .fc-seccion .table-responsive:has(> .fc-apilada) { padding: 0.25rem 0.75rem 0.5rem; }
+  table.fc-apilada, table.fc-apilada > tbody, table.fc-apilada > tfoot, table.fc-apilada tr, table.fc-apilada td { display: block; width: 100%; }
+  table.fc-apilada > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Cada fila es una tarjeta en grilla de dos columnas: la primera celda es el título; el resto, pares con el nombre
+     de la columna arriba (chico) y el valor abajo. Así una fila de 5 columnas ocupa 3 líneas, no 6. */
+  table.fc-apilada > tbody > tr, table.fc-apilada > tfoot > tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem;
+    background: var(--fc-superficie); border: 1px solid var(--fc-borde); border-radius: 0.6rem; box-shadow: var(--fc-sombra);
+    padding: 0.5rem 0.85rem 0.35rem; margin: 0 0 0.6rem;
+  }
+  table.fc-apilada > tfoot > tr { background: var(--fc-cabecera); }
+  table.fc-apilada > tbody > tr > td, table.fc-apilada > tfoot > tr > td {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.05rem; min-width: 0;
+    border: 0; padding: 0.25rem 0 !important; text-align: left !important; background: transparent !important;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  table.fc-apilada td[data-label]:not([data-label=""])::before {
+    content: attr(data-label); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--fc-suave); line-height: 1.2;
+  }
+  /* Primera columna: título de la tarjeta, sin etiqueta y a todo el ancho. */
+  table.fc-apilada > tbody > tr > td:first-child, table.fc-apilada > tfoot > tr > td:first-child {
+    grid-column: 1 / -1; display: block; font-weight: 600; font-size: 0.98rem;
+    padding-bottom: 0.4rem !important; margin-bottom: 0.15rem; border-bottom: 1px dashed var(--fc-borde);
+  }
+  table.fc-apilada > tbody > tr > td:first-child::before, table.fc-apilada > tfoot > tr > td:first-child::before { content: none !important; }
+  table.fc-apilada td:empty { display: none; }
+  /* Columna de acciones (sin nombre): a todo el ancho, botones a la derecha. */
+  table.fc-apilada td[data-label=""]:not(:first-child) { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+  table.fc-apilada td.fc-celda-ancha { grid-column: 1 / -1; display: block; text-align: center !important; border-bottom: 0 !important; font-weight: 400; }
+  table.fc-apilada > tbody > tr:has(> td.fc-celda-ancha:only-child) { display: block; }
+  table.fc-apilada .text-nowrap { white-space: normal !important; }
+}
+
+/* Informes del dashboard (HU-97). */
+.fc-tabla-plegada { border: 1px solid var(--fc-borde); border-radius: 0.375rem; overflow: hidden; }
+@media (max-width: 575.98px) {
+  .fc-tabla-plegada { border: 0; overflow: visible; }
+  .fc-boton-exportar-texto { display: none; }
+  .fc-boton-exportar { padding: 0.2rem 0.5rem; }
+  .fc-seccion-cabecera { padding: 0.55rem 0.75rem; }
+  .fc-seccion-cuerpo:has(> .table-responsive > .fc-apilada), .fc-seccion-cuerpo.fc-plano:has(.fc-apilada) { background: var(--fc-fondo); }
+  .fc-seccion-cuerpo.fc-plano > .table-responsive:has(> .fc-apilada) { padding: 0.6rem 0.6rem 0.1rem; }
+  .fc-kpi-valor { font-size: 1.3rem; }
+}
+
+/* Filtros plegables en el celular (HU-97, components/ui.jsx Filtros). */
+.fc-filtros-plegable { padding: 0; }
+.fc-filtros-boton {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  background: transparent; border: 0; padding: 0.7rem 0.9rem; font-weight: 600; color: var(--fc-texto);
+}
+.fc-filtros-plegable.abierto .fc-filtros-boton { border-bottom: 1px solid var(--fc-borde); }
+.fc-filtros-plegable > div { padding: 0.75rem; }
+.fc-filtros-plegable > div > * + * { margin-top: 0.6rem; }
+
+/* Sub-pestañas (Inventario) en el celular: grilla de 2 columnas en vez de filas que se cortan (HU-97). */
+@media (max-width: 575.98px) {
+  .nav-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .nav-pills .nav-link { text-align: center; padding: 0.5rem 0.4rem; font-size: 0.9rem; border: 1px solid var(--fc-borde); background: var(--fc-superficie); }
+  .nav-pills .nav-link.active { border-color: var(--bs-primary, #0d6efd); }
 }

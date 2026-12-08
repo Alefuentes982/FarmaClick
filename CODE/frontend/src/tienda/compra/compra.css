@@ -1,0 +1,107 @@
+/* Checkout y pedido web (HU-71). Usa también los formularios de cuenta.css. Todo bajo .fct. */
+.fct-pasos li.hecho { color: var(--to); }
+.fct-pasos li.hecho span { background: #E7F4F4; border-color: var(--to); color: var(--to); }
+.fct-pasos li a { display: flex; align-items: center; gap: 8px; }
+.fct-checkout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+.fct-checkout-cuerpo { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.fct-bloque-form { border: 1px solid var(--linea); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.fct-bloque-form h2 { font-size: 19px; }
+.fct-opciones-entrega { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fct-opciones-entrega label, .fct-sucursales label {
+  border: 1.5px solid var(--linea); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.fct-opciones-entrega label > i { font-size: 24px; color: var(--to); }
+.fct-opciones-entrega span, .fct-sucursales span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fct-opciones-entrega small, .fct-sucursales small { color: var(--gris); font-size: 13px; }
+.fct-opciones-entrega input, .fct-sucursales input { accent-color: var(--to); width: 18px; height: 18px; flex: none; }
+.fct-opciones-entrega label.activo, .fct-sucursales label.activo { border-color: var(--to); background: #F1F9F9; }
+.fct-opciones-entrega label:hover:not(.deshabilitado), .fct-sucursales label:hover:not(.deshabilitado) { border-color: var(--t); }
+.fct-opciones-entrega label.deshabilitado, .fct-sucursales label.deshabilitado { cursor: not-allowed; opacity: 0.6; background: var(--fondo); }
+.fct-sucursales { display: flex; flex-direction: column; gap: 10px; }
+.fct-sucursales .fct-ok { color: var(--vo); display: flex; gap: 5px; align-items: center; font-weight: 600; }
+.fct-sucursales .fct-no { color: var(--naranjo); font-weight: 600; }
+.fct-campo input[readonly] { background: var(--fondo); color: var(--gris); }
+.fct-ver-productos { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--linea); background: var(--fondo); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+.fct-ver-productos span:last-child { color: var(--to); display: flex; align-items: center; gap: 4px; }
+.fct-ver-productos:hover { border-color: var(--t); }
+.fct-panel-productos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fct-panel-productos li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.fct-panel-productos li:last-child { border-bottom: 0; }
+.fct-panel-productos li > span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.fct-panel-productos small { color: var(--gris); font-size: 12.5px; }
+.fct-panel-productos .fct-linea-foto { width: 56px; flex: none; }
+.fct-panel .fct-panel-productos { padding: 0 8px; }
+.fct-ancho-completo { width: 100%; margin-top: 8px; }
+.fct-pedido-titulo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 0 14px; }
+.fct-pedido-titulo h1 { font-size: 28px; }
+.fct-estado { border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 700; background: var(--fondo); color: var(--gris); }
+.fct-estado-pago-pendiente { background: #FFF4E5; color: var(--naranjo); }
+.fct-estado-pagado, .fct-estado-en-preparación, .fct-estado-listo-para-retiro, .fct-estado-en-despacho, .fct-estado-entregado { background: #EEF7E2; color: var(--vo); }
+.fct-reloj { display: flex; gap: 10px; align-items: center; background: #F1F9F9; border: 1px solid #CFE7E7; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
+.fct-reloj i { font-size: 20px; color: var(--to); }
+.fct-reloj-urgente { background: #FFF4E5; border-color: #F5D3A8; }
+.fct-reloj-urgente i { color: var(--naranjo); }
+.fct-estado-caja { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.fct-pedido-titulo + .fct-exito { margin-bottom: 18px; }
+.fct-modal-acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.fct-btn-peligro { background: var(--rojo); }
+.fct-btn-peligro:hover:not(:disabled) { background: #A82A2A; }
+
+@media (max-width: 1100px) {
+  .fct-checkout { grid-template-columns: 1fr; }
+  .fct-checkout .fct-resumen { position: static; }
+}
+@media (max-width: 760px) {
+  .fct-opciones-entrega { grid-template-columns: 1fr; }
+  .fct-bloque-form { padding: 16px; }
+  .fct-pasos li + li::before { width: 18px; }
+  .fct-pasos { font-size: 12.5px; gap: 6px; }
+}
+
+/* Pago con Webpay (HU-72) */
+.fct-webpay { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border: 1.5px solid var(--linea); border-radius: 14px; padding: 14px 16px; }
+.fct-webpay-marca { display: flex; flex-direction: column; align-items: center; line-height: 1; background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 8px 12px; }
+.fct-webpay-marca b { color: #C8102E; font-size: 18px; letter-spacing: -0.02em; }
+.fct-webpay-marca small { color: var(--gris); font-size: 11px; }
+.fct-webpay-texto { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
+.fct-webpay-texto small { color: var(--gris); font-size: 13px; }
+.fct-webpay .fct-btn-primario { height: 50px; font-size: 16px; }
+.fct-pago-ok { display: flex; gap: 14px; align-items: center; background: #EEF7E2; border: 1px solid #CFE5AE; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+.fct-pago-ok > i { font-size: 30px; color: var(--vo); }
+.fct-pago-ok div { display: flex; flex-direction: column; gap: 2px; }
+.fct-pago-ok b { font-size: 18px; }
+@media (max-width: 760px) { .fct-webpay .fct-btn-primario { width: 100%; } }
+
+/* Pago rechazado, anulado o abandonado (HU-73) */
+.fct-pago-fallido { display: flex; gap: 14px; align-items: flex-start; background: #FDF0F0; border: 1px solid #F2C6C6; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+.fct-pago-fallido > i { font-size: 26px; color: var(--rojo); }
+.fct-pago-fallido div { display: flex; flex-direction: column; gap: 4px; }
+.fct-pago-fallido b { font-size: 17px; }
+.fct-intentos { font-size: 14px; }
+.fct-intentos summary { cursor: pointer; color: var(--to); font-weight: 600; }
+.fct-intentos ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.fct-intentos li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--linea); padding-bottom: 6px; color: var(--gris); }
+.fct-intentos b { font-size: 13px; }
+.fct-intento-aprobado { color: var(--vo); }
+.fct-intento-rechazado, .fct-intento-anulado, .fct-intento-abortado { color: var(--rojo); }
+.fct-intento-pendiente { color: var(--naranjo); }
+
+/* Mis pedidos y avance del pedido (HU-75) */
+.fct-mis-pedidos { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 14px; }
+.fct-mis-pedidos-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.fct-mis-pedidos-cabeza small { display: block; color: var(--gris); margin-top: 2px; }
+.fct-mis-pedidos-codigo { font-weight: 800; font-size: 18px; color: var(--tinta); text-decoration: none; }
+.fct-mis-pedidos-codigo:hover { text-decoration: underline; }
+.fct-mis-pedidos-entrega { margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.fct-mis-pedidos-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.fct-seguimiento { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: paso; }
+.fct-seguimiento-compacto { margin: 0; }
+.fct-seguimiento li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 13px; color: var(--gris); position: relative; }
+.fct-seguimiento li + li::before { content: ''; position: absolute; top: 14px; right: 50%; width: 100%; height: 3px; background: var(--linea); z-index: 0; }
+.fct-seguimiento li.hecho + li::before, .fct-seguimiento li.hecho + li.actual::before { background: var(--vo); }
+.fct-seguimiento-punto { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--linea); font-weight: 700; position: relative; z-index: 1; }
+.fct-seguimiento li.hecho .fct-seguimiento-punto { background: var(--vo); border-color: var(--vo); color: #fff; }
+.fct-seguimiento li.actual { color: inherit; font-weight: 700; }
+.fct-seguimiento li.actual .fct-seguimiento-punto { border-color: var(--vo); color: var(--vo); }
+@media (max-width: 560px) { .fct-seguimiento li { font-size: 11px; } }

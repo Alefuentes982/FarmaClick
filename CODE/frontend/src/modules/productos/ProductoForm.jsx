@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api.js';
+import { kb, reducirFoto } from '../../fotos.js';
 import { money, percent } from '../../format.js';
 import { ErrorAlert, Field, PageHeader, Spinner, useAsync } from '../../components/ui.jsx';
 
 const vacio = {
   sku: '', nombre: '', costo: '0', margenPct: '', activo: true,
   requiere_vencimiento: true, requiere_lote: true, categoria_id: '', condicion_venta_id: '',
+  descripcion: '', presentacion: '', imagen_url: '',
 };
 
 export default function ProductoForm() {
@@ -33,6 +35,7 @@ export default function ProductoForm() {
       margenPct: String(Math.round(Number(p.margen_utilidad) * 10000) / 100),
       activo: p.activo, requiere_vencimiento: p.requiere_vencimiento, requiere_lote: p.requiere_lote,
       categoria_id: p.categoria_id, condicion_venta_id: p.condicion_venta_id,
+      descripcion: p.descripcion ?? '', presentacion: p.presentacion ?? '', imagen_url: p.imagen_url ?? '',
     });
     setProveedores(p.proveedores.map(({ proveedor_id, costo_referencial, es_principal }) => ({
       proveedor_id, costo_referencial: String(costo_referencial), es_principal,
@@ -60,6 +63,7 @@ export default function ProductoForm() {
         sku: form.sku, nombre: form.nombre, margen_utilidad: margen, activo: form.activo,
         requiere_vencimiento: form.requiere_vencimiento, requiere_lote: form.requiere_lote,
         categoria_id: form.categoria_id, condicion_venta_id: form.condicion_venta_id,
+        descripcion: form.descripcion, presentacion: form.presentacion, imagen_url: form.imagen_url,
       };
       let guardado;
       if (editando) guardado = await api.put(`/productos/${id}`, body);
@@ -134,6 +138,23 @@ export default function ProductoForm() {
             </Field>
           </div>
         </div>
+        
+        <h3 className="h5">Tienda en línea</h3>
+        <div className="row">
+          <div className="col-md-4">
+            <Field label="Presentación" hint="Por ejemplo: Caja 30 comprimidos, Botella 500 ml.">
+              <input className="form-control" maxLength={100} value={form.presentacion} onChange={set('presentacion')} />
+            </Field>
+          </div>
+          <div className="col-md-8">
+            <Field label="Descripción para la ficha" hint="Se muestra en la tienda. Solo productos de venta directa aparecen en línea.">
+              <textarea className="form-control" rows={3} maxLength={2000} value={form.descripcion} onChange={set('descripcion')} />
+            </Field>
+          </div>
+          <div className="col-12">
+            <FotoProducto id={id} url={form.imagen_url} onCambio={(url) => setForm((f) => ({ ...f, imagen_url: url ?? '' }))} />
+          </div>
+        </div>
 
         <div className="mb-4 d-flex flex-wrap gap-4">
           <div className="form-check form-switch"><input id="activo" type="checkbox" className="form-check-input" checked={form.activo} onChange={set('activo')} /><label htmlFor="activo" className="form-check-label">Activo</label></div>
@@ -177,5 +198,63 @@ export default function ProductoForm() {
         </div>
       </form>
     </>
+  );
+}
+
+// Foto para la tienda (HU-96): se sube desde aquí, el navegador la reduce (unos 80 KB) y la API la guarda en Supabase
+// Storage con el nombre del SKU. Sin foto, la tienda muestra un dibujo. Para cargar muchas: Productos > Fotos en lote.
+function FotoProducto({ id, url, onCambio }) {
+  const [subiendo, setSubiendo] = useState(false);
+  const [error, setError] = useState(null);
+  const [info, setInfo] = useState(null);
+  const tieneFoto = /^(https:\/\/|\/api\/fotos\/)\S+$/.test(url ?? '');
+  const subir = async (e) => {
+    const archivo = e.target.files?.[0];
+    e.target.value = '';
+    if (!archivo) return;
+    setSubiendo(true); setError(null); setInfo(null);
+    try {
+      const reducida = await reducirFoto(archivo);
+      const p = await api.subir(`/productos/${id}/foto`, reducida);
+      onCambio(p.imagen_url);
+      setInfo(`Foto guardada (${kb(archivo.size)} → ${kb(reducida.size)}).`);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setSubiendo(false);
+    }
+  };
+  const quitar = async () => {
+    setError(null); setInfo(null);
+    try {
+      const p = await api.delete(`/productos/${id}/foto`);
+      onCambio(p.imagen_url);
+      setInfo('La tienda mostrará el dibujo genérico.');
+    } catch (err) {
+      setError(err);
+    }
+  };
+  return (
+    <div className="d-flex flex-wrap align-items-center gap-3 mb-3" id="foto-producto">
+      <div className="border rounded bg-light d-flex align-items-center justify-content-center" style={{ width: 120, height: 120 }}>
+        {tieneFoto ? <img src={url} alt="Foto del producto" style={{ maxWidth: 116, maxHeight: 116, objectFit: 'contain' }} />
+          : <span className="small text-muted text-center px-2">Sin foto: la tienda muestra un dibujo</span>}
+      </div>
+      <div>
+        <div className="fw-semibold mb-1">Foto para la tienda</div>
+        {id ? (
+          <div className="d-flex flex-wrap gap-2">
+            <label className={`btn btn-outline-primary btn-sm mb-0${subiendo ? ' disabled' : ''}`}>
+              <i className="bi bi-upload me-1" />{subiendo ? 'Subiendo…' : tieneFoto ? 'Cambiar foto' : 'Subir foto'}
+              <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={subir} disabled={subiendo} aria-label="Elegir foto" />
+            </label>
+            {tieneFoto && <button type="button" className="btn btn-outline-secondary btn-sm" onClick={quitar}>Quitar foto</button>}
+          </div>
+        ) : <div className="small text-muted">Guarda el producto y luego sube su foto.</div>}
+        <div className="form-text">JPG, PNG o WebP. Se reduce sola a 800 px antes de subirla.</div>
+        {info && <div className="small text-success" role="status">{info}</div>}
+        {error && <div className="small text-danger">{error.message}</div>}
+      </div>
+    </div>
   );
 }
