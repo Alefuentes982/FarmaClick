@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1110" viewBox="0 0 1900 1110"><defs>
+<filter id="sh" x="-5%" y="-5%" width="115%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.13"/></filter>
+<linearGradient id="g_azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FD"/><stop offset="1" stop-color="#D2E4FA"/></linearGradient>
+<linearGradient id="g_naranjo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E0"/><stop offset="1" stop-color="#FFDDB8"/></linearGradient>
+<linearGradient id="g_verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F6EC"/><stop offset="1" stop-color="#CDEEDB"/></linearGradient>
+<linearGradient id="g_morado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EBFB"/><stop offset="1" stop-color="#E2D2F4"/></linearGradient>
+<linearGradient id="g_amarillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D6"/><stop offset="1" stop-color="#FFEDA0"/></linearGradient>
+<linearGradient id="g_gris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0F4"/></linearGradient>
+<linearGradient id="g_rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1EE"/><stop offset="1" stop-color="#FFD9D2"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3864"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B52AB"/></marker>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#C9D2E2"/></pattern></defs>
+<rect width="1900" height="1110" fill="#F5F7FB"/><rect width="1900" height="1110" fill="url(#dots)" opacity="0.5"/>
+<text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1F3864" text-anchor="start" font-weight="bold">FarmaClick · Flujo de CI/CD</text>
+<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Del Docker local a GitHub Actions, GitHub Container Registry, Oracle Cloud y Supabase · estado al 25-11-2026 (v1.0.0)</text>
+<rect x="40" y="90" width="430" height="330" rx="22" fill="#EAF2FD" fill-opacity="0.6" stroke="#2F6DB5" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="64" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2F6DB5" text-anchor="start" font-weight="bold">1 · Desarrollo local (PC Windows · Git Bash)</text>
+<text x="64" y="136" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">docker compose up</text>
+<rect x="70" y="155" width="175" height="105" rx="12" fill="url(#g_azul)" stroke="#2F6DB5" stroke-width="1.6" filter="url(#sh)"/>
+<text x="83" y="175" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«contenedor»</text>
+<text x="83" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">web</text>
+<text x="83" y="207" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">node:22 · Vite :5173</text>
+<text x="83" y="221" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">recarga en caliente</text>
+<rect x="265" y="155" width="175" height="105" rx="12" fill="url(#g_naranjo)" stroke="#D9822B" stroke-width="1.6" filter="url(#sh)"/>
+<text x="278" y="175" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«contenedor»</text>
+<text x="278" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">api</text>
+<text x="278" y="207" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">node:22 · :3000</text>
+<text x="278" y="221" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">AUTH_MODE=local</text>
+<rect x="70" y="280" width="370" height="80" rx="12" fill="url(#g_verde)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="83" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«contenedor»</text>
+<text x="83" y="315" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">db · PostgreSQL 16 (:54329)</text>
+<text x="83" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">instalacion_completa.sql (001-022) + desarrollo + datos de prueba</text>
+<text x="70" y="395" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#333" text-anchor="start">Pruebas: docker compose exec api npm test (136 pruebas)</text>
+<path d="M470,250 L540,250" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="540" y="90" width="650" height="330" rx="22" fill="#F3EBFB" fill-opacity="0.6" stroke="#7B52AB" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="564" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#7B52AB" text-anchor="start" font-weight="bold">2 · Repositorio de desarrollo · Alefuentes982/FPrueba</text>
+<text x="564" y="136" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Una rama por historia · Pull Request revisado · develop = dev · main = producción</text>
+<rect x="570" y="160" width="180" height="80" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="583" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«rama»</text>
+<text x="583" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">feature/HU-xx</text>
+<text x="583" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">fix/*, docs/*, release/*</text>
+<text x="583" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">desde develop</text>
+<rect x="800" y="160" width="160" height="80" rx="12" fill="url(#g_naranjo)" stroke="#D9822B" stroke-width="1.6" filter="url(#sh)"/>
+<text x="813" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«rama»</text>
+<text x="813" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">develop</text>
+<text x="813" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">dev / staging</text>
+<text x="813" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PR revisado + CI</text>
+<rect x="1010" y="160" width="150" height="80" rx="12" fill="url(#g_verde)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1023" y="180" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«rama»</text>
+<text x="1023" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">main</text>
+<text x="1023" y="212" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">producción</text>
+<text x="1023" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PR con plantilla</text>
+<path d="M750,200 L800,200" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="704.1" y="252" width="141.7" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh)"/>
+<text x="775" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">PR → develop</text>
+<text x="775" y="281" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">revisión + CI verde</text>
+<path d="M960,200 L1010,200" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="920.5" y="272" width="129.1" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh)"/>
+<text x="985" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">PR develop → main</text>
+<text x="985" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">paso a producción</text>
+<rect x="570" y="325" width="590" height="75" rx="12" fill="url(#g_amarillo)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="583" y="345" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Repositorio de entrega · Alefuentes982/FarmaClick</text>
+<text x="583" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Cada versión publicada (etiqueta vX.Y.Z) se copia aquí. No ejecuta la CI:</text>
+<text x="583" y="376" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">los PR, las ejecuciones de Actions y el historial quedan en FPrueba.</text>
+<rect x="1230" y="100" width="630" height="130" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1243" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Configuración en FPrueba (Settings → Secrets and variables → Actions)</text>
+<text x="1243" y="137" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Secretos: DEV_VM_HOST · DEV_VM_USER · DEV_VM_SSH_KEY · PROD_VM_HOST · PROD_VM_USER · PROD_VM_SSH_KEY</text>
+<text x="1243" y="151" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Respaldo: PROD_DB_URL_RESPALDO · RESPALDO_CLAVE</text>
+<text x="1243" y="165" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Variables: URL_DEV (http://155.181.171.118) · URL_PROD (https://farmaclick-medifarm.duckdns.org)</text>
+<text x="1243" y="179" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">GITHUB_TOKEN con permiso packages: write para publicar en GHCR</text>
+<rect x="1230" y="250" width="630" height="150" rx="12" fill="url(#g_amarillo)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1243" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Base de datos (paso manual, fuera de la CI)</text>
+<text x="1243" y="287" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Migración nueva: db/migraciones/NNN_nombre.sql (idempotente) + generar-instalacion.sh</text>
+<text x="1243" y="301" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Dev: se aplica en farmaclick-dev ANTES de unir el PR a develop.</text>
+<text x="1243" y="315" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Prod: respaldo y luego se aplica en farmaclick-prod ANTES de unir develop → main.</text>
+<text x="1243" y="329" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">En ambos: deploy/runbooks/revisar-migraciones.sql con todas las filas en true.</text>
+<text x="1243" y="343" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">El despliegue nunca toca la base. Runbook: paso-a-produccion.md</text>
+<rect x="40" y="470" width="1820" height="330" rx="22" fill="#F3EBFB" fill-opacity="0.6" stroke="#7B52AB" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="64" y="498" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#7B52AB" text-anchor="start" font-weight="bold">3 · GitHub Actions · .github/workflows/ci.yml</text>
+<text x="64" y="516" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Se ejecuta en cada Pull Request y en cada push a develop o main</text>
+<rect x="80" y="540" width="340" height="50" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="93" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">seguridad</text>
+<text x="93" y="577" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">sin .env, _privado/ ni credenciales</text>
+<circle cx="80" cy="540" r="11" fill="#7B52AB"/>
+<text x="80" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M420,565 C470,565 470,640 510,640" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="80" y="602" width="340" height="50" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="93" y="622" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">backend</text>
+<text x="93" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">npm ci · node --test (136 pruebas)</text>
+<circle cx="80" cy="602" r="11" fill="#7B52AB"/>
+<text x="80" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<path d="M420,627 C470,627 470,640 510,640" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="80" y="664" width="340" height="50" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="93" y="684" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">esquema</text>
+<text x="93" y="701" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PostgreSQL 16 limpio · migraciones 001-022 dos veces</text>
+<circle cx="80" cy="664" r="11" fill="#7B52AB"/>
+<text x="80" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<path d="M420,689 C470,689 470,640 510,640" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="80" y="726" width="340" height="50" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="93" y="746" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">frontend</text>
+<text x="93" y="763" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">npm ci · npm run build (Vite)</text>
+<circle cx="80" cy="726" r="11" fill="#7B52AB"/>
+<text x="80" y="730" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<path d="M420,751 C470,751 470,640 510,640" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="510" y="570" width="380" height="170" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="523" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">imagenes (solo en push)</text>
+<text x="523" y="607" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">QEMU + buildx · plataforma linux/amd64</text>
+<text x="523" y="621" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">farmaclick-api ← backend/Dockerfile</text>
+<text x="523" y="635" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">farmaclick-web ← frontend/Dockerfile</text>
+<text x="523" y="649" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">etiquetas: dev (develop) o prod (main) + SHA</text>
+<circle cx="510" cy="570" r="11" fill="#7B52AB"/>
+<text x="510" y="574" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<path d="M890,650 L960,650" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="960" y="560" width="480" height="200" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="973" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">desplegar</text>
+<text x="973" y="597" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">concurrency: un despliegue por rama a la vez</text>
+<text x="973" y="611" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">elige DEV_VM_* o PROD_VM_* según la rama</text>
+<text x="973" y="625" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">ssh: copia deploy/docker-compose.yml</text>
+<text x="973" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">docker compose pull · up -d --remove-orphans (reintento 15 s)</text>
+<text x="973" y="653" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">docker image prune -f</text>
+<text x="973" y="667" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">verificación: curl http://localhost/api/health</text>
+<circle cx="960" cy="560" r="11" fill="#7B52AB"/>
+<text x="960" y="564" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<path d="M1440,650 L1510,650" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="1510" y="570" width="320" height="150" rx="12" fill="url(#g_amarillo)" stroke="#B89B00" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1523" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Resultado</text>
+<text x="1523" y="607" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Si un job falla, no se publica imagen</text>
+<text x="1523" y="621" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">ni se despliega. Re-run desde Actions.</text>
+<text x="1523" y="635" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">Cada push deja la versión exacta (SHA)</text>
+<text x="1523" y="649" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">en GHCR para volver atrás.</text>
+<rect x="40" y="850" width="560" height="230" rx="22" fill="#F3EBFB" fill-opacity="0.6" stroke="#7B52AB" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="64" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#7B52AB" text-anchor="start" font-weight="bold">4 · GitHub Container Registry</text>
+<text x="64" y="896" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">ghcr.io/alefuentes982</text>
+<rect x="70" y="920" width="240" height="100" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="83" y="940" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«artifact»</text>
+<text x="83" y="955" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">farmaclick-api</text>
+<text x="83" y="972" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">etiquetas :dev · :prod · :&lt;sha&gt;</text>
+<text x="83" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">linux/amd64</text>
+<rect x="330" y="920" width="240" height="100" rx="12" fill="url(#g_morado)" stroke="#7B52AB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="343" y="940" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«artifact»</text>
+<text x="343" y="955" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">farmaclick-web</text>
+<text x="343" y="972" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">etiquetas :dev · :prod · :&lt;sha&gt;</text>
+<text x="343" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">linux/amd64</text>
+<path d="M700,740 C700,800 460,820 460,915" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar2)"/>
+<rect x="554.4" y="802" width="91.3" height="36" rx="18" fill="#fff" stroke="#7B52AB" stroke-width="1.3" filter="url(#sh)"/>
+<text x="600" y="817" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#7B52AB" text-anchor="middle" font-weight="bold">docker push</text>
+<text x="600" y="831" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">HTTPS 443</text>
+<rect x="640" y="850" width="1220" height="230" rx="22" fill="#FFF1EE" fill-opacity="0.6" stroke="#C74634" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="664" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C74634" text-anchor="start" font-weight="bold">5 · Oracle Cloud (Santiago) + Supabase (São Paulo)</text>
+<text x="664" y="896" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Mismo docker-compose.yml en las dos VM · .env propio en cada una</text>
+<rect x="670" y="920" width="300" height="130" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="683" y="940" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«device»</text>
+<text x="683" y="955" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">VM farmaclick-dev</text>
+<text x="683" y="972" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">push a develop → imágenes :dev</text>
+<text x="683" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">http://155.181.171.118</text>
+<text x="683" y="1000" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">→ Supabase farmaclick-dev</text>
+<rect x="990" y="920" width="330" height="130" rx="12" fill="url(#g_gris)" stroke="#6B7280" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1003" y="940" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«device»</text>
+<text x="1003" y="955" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">VM farmaclick-prod</text>
+<text x="1003" y="972" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">push a main → imágenes :prod</text>
+<text x="1003" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">balanceador HTTPS + Worker de Cloudflare</text>
+<text x="1003" y="1000" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">→ Supabase farmaclick-prod</text>
+<rect x="1340" y="905" width="500" height="160" rx="12" fill="url(#g_verde)" stroke="#2E9E5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1353" y="925" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#666" text-anchor="start" font-style="italic">«workflow»</text>
+<text x="1353" y="940" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Workflows programados (rama main de FPrueba)</text>
+<text x="1353" y="957" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">mantener-activo.yml · cada 3 días: GET /api/health/db en dev y prod</text>
+<text x="1353" y="971" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">respaldo-prod.yml · domingos y a mano: pg_dump cifrado (AES-256),</text>
+<text x="1353" y="985" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">   artefacto por 35 días</text>
+<text x="1353" y="999" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">vigilar-certificado.yml · a diario: avisa con &lt; 21 días de certificado</text>
+<path d="M1100,760 C1100,830 820,850 820,915" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="911.2" y="812" width="97.6" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh)"/>
+<text x="960" y="827" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«SSH» TCP 22</text>
+<text x="960" y="841" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">rama develop</text>
+<path d="M1300,760 C1300,840 1155,850 1155,915" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="1191.2" y="812" width="97.6" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh)"/>
+<text x="1240" y="827" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«SSH» TCP 22</text>
+<text x="1240" y="841" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">rama main</text>
+<path d="M670,1000 C630,1000 620,1000 575,990" fill="none" stroke="#7B52AB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ar2)"/>
+<rect x="549.1" y="1042" width="141.7" height="36" rx="18" fill="#fff" stroke="#7B52AB" stroke-width="1.3" filter="url(#sh)"/>
+<text x="620" y="1057" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#7B52AB" text-anchor="middle" font-weight="bold">docker compose pull</text>
+<text x="620" y="1071" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">HTTPS 443</text></svg>

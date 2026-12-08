@@ -166,7 +166,8 @@ export default function NuevaDevolucion() {
                     <p className="small text-muted">Se devuelve por los mismos medios con que se pagó, sin pasar de lo pagado con cada uno.</p>
                     {p.medios.map((m) => (
                       <div className="row g-2 align-items-center mb-2" key={m.medio_pago_id}>
-                        <div className="col-4">{m.medio_pago}<div className="small text-muted">disponible {money(m.disponible)}</div></div>
+                        <div className="col-4">{m.medio_pago}<div className="small text-muted">disponible {money(m.disponible)}</div>
+                          {m.medio_pago === 'Webpay Plus' && <div className="small text-primary">Se reembolsa en Webpay al registrar</div>}</div>
                         <div className="col-8">
                           <input type="number" min="0" step="1" max={m.disponible} className="form-control" disabled={m.disponible <= 0}
                             value={reembolsos[m.medio_pago_id] ?? ''} onChange={(e) => setReembolsos((r) => ({ ...r, [m.medio_pago_id]: e.target.value }))} />
@@ -227,7 +228,7 @@ function BuscarPedido({ borrador, setBorrador, filtros, setFiltros, catalogos, r
         Elija el pedido a devolver. Aquí aparecen los pedidos entregados dentro del plazo de devolución; use los filtros
         si no recuerda el número.
       </p>
-      <Filtros titulo="Buscar el pedido">
+      <Filtros titulo="Buscar el pedido" siempreVisible>
         <form onSubmit={buscar}>
           <div className="row g-2">
             <div className="col-md-4">
@@ -292,7 +293,7 @@ function BuscarPedido({ borrador, setBorrador, filtros, setFiltros, catalogos, r
               <i className="bi bi-search me-1" />Buscar
             </button>
             <button type="button" className="btn btn-outline-secondary" disabled={!hayFiltros} onClick={() => aplicar(FILTROS_VACIOS)}>Limpiar</button>
-            <span className="vr d-none d-md-inline mx-1" />
+            <span className="vr d-none d-lg-inline mx-1" />
             <span className="small text-muted">Compras de:</span>
             <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => atajo(0)}>Hoy</button>
             <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => atajo(6)}>Últimos 7 días</button>

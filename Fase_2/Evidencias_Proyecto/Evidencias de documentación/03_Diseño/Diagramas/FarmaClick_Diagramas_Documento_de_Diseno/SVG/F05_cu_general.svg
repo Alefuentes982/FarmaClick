@@ -20,7 +20,7 @@
 </defs>
 <rect width="1900" height="1260" fill="url(#bg)"/><rect width="1900" height="1260" fill="url(#dots)" opacity="0.5"/>
 <text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1F3864" text-anchor="start" font-weight="bold">FarmaClick · Casos de uso · visión general</text>
-<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Módulo administrativo · un paquete por épica</text>
+<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Módulo administrativo · un paquete por épica · los casos de la tienda en línea están en la Figura 8b (F08b_cu_tienda)</text>
 <rect x="300" y="150" width="1300" height="980" rx="18" fill="#FFFFFF" fill-opacity="0.75" stroke="#1F3864" stroke-width="2"/>
 <text x="320" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1F3864" text-anchor="start" font-weight="bold">Sistema FarmaClick (módulo administrativo)</text>
 <path d="M330,213 L330,195 L394.0,195 L402.0,213 Z" fill="#D9822B" fill-opacity="0.18" stroke="#D9822B" stroke-width="1.3"/>

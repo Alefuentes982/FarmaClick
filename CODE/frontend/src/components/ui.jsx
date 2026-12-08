@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import useEsMovil from './useEsMovil.js';
 
 // Carga datos y expone estado de carga/error. `deps` controla cuándo se vuelve a pedir.
 export function useAsync(fn, deps) {
@@ -16,15 +17,20 @@ export function useAsync(fn, deps) {
   return { ...state, reload: run };
 }
 
+// Error de la API para un campo (details[].path, HU-88). Ej.: errorCampo(error, 'items.2.fecha_vencimiento').
+export const errorCampo = (error, path) => error?.details?.find((d) => d.path === path)?.message ?? null;
+
 export function ErrorAlert({ error, onClose }) {
   if (!error) return null;
+  // Los mensajes por línea (items.N.campo) ya nombran el producto y se marcan en su fila: no se repite la ruta técnica.
+  const detalles = (error.details ?? []).filter((d) => d.message !== error.message);
   return (
     <div className="alert alert-danger d-flex justify-content-between" role="alert">
       <div>
         {error.message}
-        {error.details?.length > 0 && (
+        {detalles.length > 0 && (
           <ul className="mb-0 mt-1">
-            {error.details.map((d, i) => <li key={i}>{d.path ? `${d.path}: ` : ''}{d.message}</li>)}
+            {detalles.map((d, i) => <li key={i}>{d.path && !/^items\.\d+\./.test(d.path) ? `${d.path}: ` : ''}{d.message}</li>)}
           </ul>
         )}
       </div>
@@ -65,7 +71,23 @@ export function Seccion({ titulo, icono, acciones, plano, pie, className = '', c
 }
 
 // Barra de filtros de un listado: una tarjeta que agrupa los controles de búsqueda.
-export function Filtros({ titulo = 'Filtros', children }) {
+// En el celular (HU-97) queda plegada tras un botón "Filtros" para que el listado se vea de inmediato; los controles
+// siguen montados (solo ocultos), así que los valores elegidos se mantienen. siempreVisible: no se pliega (cuando el
+// filtro es la operación misma de la pantalla, p. ej. buscar el pedido a devolver o el período del dashboard).
+export function Filtros({ titulo = 'Filtros', siempreVisible = false, children }) {
+  const movil = useEsMovil();
+  const [abierto, setAbierto] = useState(false);
+  if (movil && !siempreVisible) {
+    return (
+      <div className={`fc-filtros fc-filtros-plegable${abierto ? ' abierto' : ''}`}>
+        <button type="button" className="fc-filtros-boton" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
+          <span><i className="bi bi-funnel me-1" />{titulo}</span>
+          <i className={`bi ${abierto ? 'bi-chevron-up' : 'bi-chevron-down'}`} aria-hidden="true" />
+        </button>
+        <div hidden={!abierto}>{children}</div>
+      </div>
+    );
+  }
   return (
     <div className="fc-filtros">
       {titulo && <div className="fc-filtros-titulo"><i className="bi bi-funnel me-1" />{titulo}</div>}

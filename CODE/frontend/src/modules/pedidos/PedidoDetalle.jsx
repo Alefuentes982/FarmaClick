@@ -8,6 +8,7 @@ import { textoAjuste } from '../../redondeo.js';
 import PanelPago from '../../components/PanelPago.jsx';
 import EnviarCorreo from '../../components/EnviarCorreo.jsx';
 import { ErrorAlert, Ficha, PageHeader, Seccion, Spinner, useAsync } from '../../components/ui.jsx';
+import EntregaRetiro from './EntregaRetiro.jsx';
 import { estadoPedidoClase } from './estados.js';
 
 export default function PedidoDetalle() {
@@ -15,10 +16,14 @@ export default function PedidoDetalle() {
   const location = useLocation();
   const { data: p, error, loading, reload } = useAsync(() => api.get(`/pedidos/${id}`), [id]);
   const catalogos = useAsync(() => api.get('/catalogos'), []);
+  const historial = useAsync(() => api.get(`/pedidos/${id}/historial`), [id]);
   const [aviso, setAviso] = useState(location.state?.aviso ?? null);
   const [actionError, setActionError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [cobrando, setCobrando] = useState(false);
+  const [anulando, setAnulando] = useState(false);
+  const [entregando, setEntregando] = useState(false);
+  const [motivo, setMotivo] = useState('');
 
   const ejecutar = async (fn, mensaje) => {
     setActionError(null);
@@ -29,6 +34,7 @@ export default function PedidoDetalle() {
       setAviso(mensaje);
       setCobrando(false);
       reload();
+      historial.reload();
     } catch (e) {
       setActionError(e);
     } finally {
@@ -44,8 +50,8 @@ export default function PedidoDetalle() {
   const siguientes = p.acciones.filter((a) => a.startsWith('estado:')).map((a) => a.slice(7));
   const tiene = (a) => p.acciones.includes(a);
 
-  const confirmarPago = (pagos) => ejecutar(
-    () => api.post(`/pedidos/${id}/pagos`, { pagos }),
+  const confirmarPago = (pagos, { recibido }) => ejecutar(
+    () => api.post(`/pedidos/${id}/pagos`, { pagos, efectivo_recibido: recibido }),
     `Pago registrado. El pedido ${p.codigo} quedó pagado.`);
 
   return (
@@ -63,6 +69,9 @@ export default function PedidoDetalle() {
             <i className="bi bi-cash-coin me-1" />Registrar pago
           </button>
         )}
+        {tiene('entregar') && (
+          <button className="btn btn-success" onClick={() => setEntregando(true)}><i className="bi bi-person-check me-1" />Entregar al cliente</button>
+        )}
         {siguientes.map((s) => (
           <button key={s} className="btn btn-primary" disabled={busy}
             onClick={() => ejecutar(() => api.post(`/pedidos/${id}/estado`, { estado: s }), `Pedido en estado "${s}".`)}>
@@ -77,8 +86,38 @@ export default function PedidoDetalle() {
             Cancelar pedido
           </button>
         )}
+        {tiene('anular-reembolso') && (
+          <button className="btn btn-outline-danger" disabled={busy} onClick={() => { setMotivo(''); setAnulando(true); }}>
+            <i className="bi bi-arrow-counterclockwise me-1" />Anular y reembolsar
+          </button>
+        )}
         <Link to="/pedidos" className="btn btn-outline-secondary">Volver</Link>
       </PageHeader>
+
+      {entregando && (
+        <EntregaRetiro pedido={p} onCerrar={() => setEntregando(false)}
+          onEntregado={() => { setEntregando(false); setAviso(`Pedido ${p.codigo} entregado a ${p.nombre_cliente}.`); reload(); historial.reload(); }} />
+      )}
+
+      {anulando && (
+        <Seccion titulo="Anular y reembolsar por Webpay" icono="bi-arrow-counterclockwise" className="border-danger">
+          <p className="mb-2">
+            Se devuelven <strong>{money(p.total_a_pagar ?? p.total)}</strong> a la tarjeta del cliente por Webpay, el pedido queda
+            «Cancelado» y sus productos vuelven al inventario. No se puede deshacer.
+          </p>
+          <label htmlFor="motivo-anulacion" className="form-label">Motivo (lo verá quien revise el pedido)</label>
+          <textarea id="motivo-anulacion" className="form-control mb-2" rows="2" maxLength={300} value={motivo}
+            placeholder="Por ejemplo: sin stock del producto en la farmacia" onChange={(e) => setMotivo(e.target.value)} />
+          <div className="d-flex gap-2">
+            <button className="btn btn-danger" disabled={busy || motivo.trim().length < 5}
+              onClick={() => ejecutar(async () => { await api.post(`/pedidos/${id}/anular-reembolso`, { motivo }); setAnulando(false); },
+                `Pedido ${p.codigo} anulado y reembolsado por Webpay.`)}>
+              {busy ? 'Reembolsando…' : 'Anular y reembolsar'}
+            </button>
+            <button className="btn btn-outline-secondary" disabled={busy} onClick={() => setAnulando(false)}>Volver</button>
+          </div>
+        </Seccion>
+      )}
 
       {aviso && (
         <div className="alert alert-success d-flex justify-content-between">
@@ -99,7 +138,8 @@ export default function PedidoDetalle() {
             <Ficha filas={[
               ['Estado', <span className={`badge text-bg-${estadoPedidoClase[p.estado] ?? 'light'}`}>{p.estado}</span>],
               ['Cliente', <>{p.nombre_cliente}{p.telefono && <span className="text-muted"> · {p.telefono}</span>}</>],
-              ['Entrega', [p.direccion_pedido, p.comuna].filter(Boolean).join(', ') || '—'],
+              ['Entrega', p.tipo_entrega === 'retiro' ? `Retiro en ${p.sucursal}`
+                : [p.tipo_entrega === 'despacho' && 'Despacho a', [p.direccion_pedido, p.comuna].filter(Boolean).join(', ')].filter(Boolean).join(' ') || '—'],
               ['Sucursal', p.sucursal ?? '—'],
               ['Canal', p.canal],
               ['Creado', `${fechaHora(p.fecha)}${p.vendedor ? ` por ${p.vendedor}` : ''}`],
@@ -113,6 +153,9 @@ export default function PedidoDetalle() {
               {p.descuento_total > 0 && <div className="text-success">Descuentos: <strong>-{money(p.descuento_total)}</strong></div>}
               <div className="text-muted small">Neto {money(p.subtotal_neto)} · IVA {money(p.iva)}</div>
               <div className="fc-total-importe">{money(p.total)}</div>
+              {Number(p.costo_despacho) > 0 && (
+                <div className="small">Despacho: <strong>{money(p.costo_despacho)}</strong> · Total pagado <strong>{money(p.total_a_pagar)}</strong></div>
+              )}
               {Number(p.redondeo) !== 0 && (
                 <div className="small">Redondeo del efectivo (Ley 20.956): <strong>{textoAjuste(Number(p.redondeo), money)}</strong>
                   <br />Total cobrado <strong>{money(Number(p.total) + Number(p.redondeo))}</strong></div>
@@ -153,8 +196,10 @@ export default function PedidoDetalle() {
               <tbody>
                 {p.pagos.map((x) => (
                   <tr key={x.id}>
-                    <td>{fechaHora(x.fecha_transaccion)}</td><td>{x.medio_pago}</td><td>{x.codigo_autorizacion ?? '—'}</td>
-                    <td><span className={`badge text-bg-${x.estado === 'Aprobado' ? 'success' : 'secondary'}`}>{x.estado}</span></td>
+                    <td>{fechaHora(x.fecha_transaccion)}</td>
+                    <td>{x.medio_pago}{x.monto_recibido != null && <small className="text-muted d-block">Recibido {money(x.monto_recibido)} · vuelto {money(x.vuelto)}</small>}</td>
+                    <td>{x.codigo_autorizacion ?? '—'}</td>
+                    <td><span className={`badge text-bg-${x.estado === 'Aprobado' ? 'success' : x.estado === 'Reembolsado' ? 'warning' : 'secondary'}`}>{x.estado}</span></td>
                     <td className="text-end">{money(x.monto)}</td>
                   </tr>
                 ))}
@@ -162,6 +207,49 @@ export default function PedidoDetalle() {
             </table>
           </div>
         )}
+      </Seccion>
+
+      {p.reembolsos?.length > 0 && (
+        <Seccion titulo="Reembolsos por Webpay" icono="bi-arrow-counterclockwise" plano>
+          <div className="table-responsive">
+            <table className="table table-sm mb-0">
+              <thead><tr><th>Fecha</th><th>Tipo</th><th>Autorización</th><th>Motivo</th><th>Quién</th><th className="text-end">Monto</th></tr></thead>
+              <tbody>
+                {p.reembolsos.map((x) => (
+                  <tr key={x.id}>
+                    <td className="text-nowrap">{fechaHora(x.fecha)}</td>
+                    <td>{x.tipo === 'REVERSED' ? 'Reversa' : 'Anulación'}</td>
+                    <td>{x.codigo_autorizacion ?? '—'}</td>
+                    <td>{x.motivo}</td>
+                    <td>{x.usuario}</td>
+                    <td className="text-end">{money(x.monto)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Seccion>
+      )}
+
+      <Seccion titulo="Historial de estados" icono="bi-clock-history" plano={(historial.data?.length ?? 0) > 0}>
+        {historial.error ? <ErrorAlert error={historial.error} /> : !historial.data ? <Spinner /> : historial.data.length === 0
+          ? <span className="text-muted">Sin cambios registrados.</span> : (
+            <div className="table-responsive">
+              <table className="table table-sm mb-0">
+                <thead><tr><th>Fecha</th><th>Cambio</th><th>Quién</th></tr></thead>
+                <tbody>
+                  {historial.data.map((h) => (
+                    <tr key={h.id}>
+                      <td className="text-nowrap">{fechaHora(h.fecha)}</td>
+                      <td>{h.estado_anterior ? <>{h.estado_anterior} <i className="bi bi-arrow-right mx-1" /></> : 'Creado en '}
+                        <span className={`badge text-bg-${estadoPedidoClase[h.estado] ?? 'light'}`}>{h.estado}</span></td>
+                      <td>{h.usuario ? <>{h.usuario}{h.rol && <span className="text-muted small"> · {h.rol}</span>}</> : <span className="text-muted">Automático</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
       </Seccion>
 
       {['Pagado', 'En preparación', 'Listo para retiro', 'En despacho', 'Entregado'].includes(p.estado) && (

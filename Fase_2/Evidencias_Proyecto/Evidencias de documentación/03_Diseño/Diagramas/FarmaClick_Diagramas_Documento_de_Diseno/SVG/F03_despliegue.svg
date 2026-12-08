@@ -20,7 +20,7 @@
 </defs>
 <rect width="1900" height="1290" fill="url(#bg)"/><rect width="1900" height="1290" fill="url(#dots)" opacity="0.5"/>
 <text x="40" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1F3864" text-anchor="start" font-weight="bold">FarmaClick · Diagrama de despliegue (UML)</text>
-<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Infraestructura real al 16-10-2026 · cómputo en Oracle Cloud (Santiago) · datos y autenticación en Supabase (São Paulo) · costo cero</text>
+<text x="40" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#666" text-anchor="start">Infraestructura real al 23-11-2026 · cómputo en Oracle Cloud (Santiago) · datos y autenticación en Supabase (São Paulo) · costo cero</text>
 <g filter="url(#sh)">
 <polygon points="40,480 50,470 340,470 330,480" fill="#EDEEF3" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/>
 <polygon points="330,480 340,470 340,730 330,740" fill="#EDEEF3" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/>
@@ -28,7 +28,7 @@
 </g>
 <text x="51" y="497" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#555" text-anchor="start" font-style="italic">«device»</text>
 <text x="51" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Dispositivo del usuario</text>
-<text x="51" y="527.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PC, tablet o móvil del personal</text>
+<text x="51" y="527.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">PC, tablet o móvil del personal o del cliente</text>
 <g filter="url(#sh)">
 <polygon points="58,550 68,540 320,540 310,550" fill="#D2E4FA" stroke="#2F6DB5" stroke-width="1.5" stroke-linejoin="round"/>
 <polygon points="310,550 320,540 320,715 310,725" fill="#D2E4FA" stroke="#2F6DB5" stroke-width="1.5" stroke-linejoin="round"/>
@@ -45,6 +45,18 @@
 <text x="80" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#1B2438" text-anchor="start" font-weight="bold">SPA FarmaClick</text>
 <text x="80" y="665.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#4A5163" text-anchor="start">React 19 · Vite 8 · Bootstrap 5.3</text>
 <text x="80" y="676.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#4A5163" text-anchor="start">descargada desde Nginx</text>
+<g filter="url(#sh)">
+<polygon points="40,160 50,150 305,150 295,160" fill="#FFEDA0" stroke="#B89B00" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="295,160 305,150 305,262 295,272" fill="#FFEDA0" stroke="#B89B00" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="40" y="160" width="255" height="112" rx="2" fill="url(#g_ext)" stroke="#B89B00" stroke-width="1.5"/>
+</g>
+<text x="51" y="177" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#555" text-anchor="start" font-style="italic">«executionEnvironment» · externo</text>
+<text x="51" y="192" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Worker de Cloudflare</text>
+<text x="51" y="207" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">farmaclick.farmacia-medifarm</text>
+<text x="51" y="220.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">.workers.dev (acceso público)</text>
+<text x="51" y="234.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">reenvía al balanceador con la</text>
+<text x="51" y="247.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">IP real del cliente (WORKER_SECRETO)</text>
+<path d="M150,470 L150,284" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/><circle cx="150" cy="470" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="284" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/><rect x="79.0" y="360" width="142.0" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh2)"/><text x="150" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«HTTPS»</text><text x="150" y="389" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">TCP 443 · Cloudflare</text>
 <rect x="400" y="90" width="1040" height="760" rx="30" fill="#FFF6F2" stroke="#C74634" stroke-width="2" stroke-dasharray="9 6" filter="url(#sh2)"/>
 <text x="424" y="117" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#9A3322" text-anchor="start" font-weight="bold">Oracle Cloud Infrastructure · sa-santiago-1</text>
 <text x="424" y="134" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">VCN vcn-farmaclick 10.0.0.0/16 · subred pública 10.0.0.0/24</text>
@@ -161,7 +173,7 @@
 <text x="1104" y="792.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#4A5163" text-anchor="start">secretos de dev · chmod 600</text>
 <rect x="400" y="900" width="1040" height="350" rx="30" fill="#F0FBF4" stroke="#3E9E6B" stroke-width="2" stroke-dasharray="9 6" filter="url(#sh2)"/>
 <text x="424" y="927" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#1E6B43" text-anchor="start" font-weight="bold">Supabase Cloud · sa-east-1 (São Paulo) · plan gratuito</text>
-<text x="424" y="944" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Un proyecto por entorno · 39 tablas · migraciones 001–010</text>
+<text x="424" y="944" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#555" text-anchor="start">Un proyecto por entorno · 44 tablas con RLS · migraciones 001–022 · Storage para fotos</text>
 <rect x="430" y="975" width="600" height="250" rx="16" fill="#FFFFFF" fill-opacity="0.6" stroke="#9FD3B4" stroke-width="1.2"/>
 <text x="444" y="995" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E6B43" text-anchor="start" font-weight="bold">Proyecto farmaclick-prod</text>
 <rect x="1070" y="975" width="345" height="250" rx="16" fill="#FFFFFF" fill-opacity="0.6" stroke="#9FD3B4" stroke-width="1.2"/>
@@ -235,6 +247,7 @@
 <text x="1526" y="232.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">farmaclick-medifarm.duckdns.org</text>
 <text x="1526" y="245.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">→ IP pública del balanceador</text>
 <text x="1526" y="259.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">DNS-01 para Let's Encrypt</text>
+<text x="1526" y="272.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">acceso alterno: Worker de Cloudflare</text>
 <g filter="url(#sh)">
 <polygon points="1515,390 1525,380 1845,380 1835,390" fill="#E2D2F4" stroke="#7B52AB" stroke-width="1.5" stroke-linejoin="round"/>
 <polygon points="1835,390 1845,380 1845,545 1835,555" fill="#E2D2F4" stroke="#7B52AB" stroke-width="1.5" stroke-linejoin="round"/>
@@ -254,12 +267,12 @@
 <text x="1526" y="682" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Servidor SMTP (Gmail)</text>
 <text x="1526" y="697.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">smtp.gmail.com · TCP 587 STARTTLS</text>
 <text x="1526" y="710.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">comprobantes y avisos de caja</text>
-<rect x="1515" y="870" width="330" height="120" rx="14" fill="#fff" fill-opacity="0.8" stroke="#D9A300" stroke-dasharray="5 4"/>
-<text x="1532" y="898" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">Despliegue: GitHub Actions entra por</text>
-<text x="1532" y="913" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">SSH (TCP 22, llave exclusiva) a cada VM,</text>
-<text x="1532" y="928" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">copia docker-compose.yml y ejecuta</text>
-<text x="1532" y="943" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">docker compose pull + up.</text>
-<text x="1532" y="958" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">Detalle en el diagrama de CI/CD.</text>
+<rect x="1515" y="1105" width="330" height="120" rx="14" fill="#fff" fill-opacity="0.8" stroke="#D9A300" stroke-dasharray="5 4"/>
+<text x="1532" y="1133" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">Despliegue: GitHub Actions entra por</text>
+<text x="1532" y="1148" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">SSH (TCP 22, llave exclusiva) a cada VM,</text>
+<text x="1532" y="1163" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">copia docker-compose.yml y ejecuta</text>
+<text x="1532" y="1178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">docker compose pull + up.</text>
+<text x="1532" y="1193" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#5A4A00" text-anchor="start">Detalle en el diagrama de CI/CD.</text>
 <path d="M320,600 C380,600 380,238 440,238" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/>
 <circle cx="320" cy="600" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
 <circle cx="440" cy="238" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
@@ -279,8 +292,8 @@
 <text x="740" y="673" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«HTTP»</text>
 <text x="740" y="687" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">TCP 3000</text>
 <path d="M1244,603 L1244,612" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M180,470 L180,100 Q180,80 200,80 L1432,80 Q1452,80 1452,100 L1452,520 Q1452,540 1432,540 L1376,540" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="180" cy="470" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
+<path d="M300,470 L300,312 Q300,300 312,300 L340,300 Q352,300 352,288 L352,100 Q352,80 372,80 L1432,80 Q1452,80 1452,100 L1452,520 Q1452,540 1432,540 L1376,540" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="300" cy="470" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
 <circle cx="1376" cy="540" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
 <rect x="1081.25" y="62.0" width="197.5" height="36" rx="18.0" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh2)"/>
 <text x="1180" y="77" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«HTTP» equipo de desarrollo</text>
@@ -350,7 +363,20 @@
 <text x="98" y="1086" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#222" text-anchor="start">Despliegue / descarga de imágenes</text>
 <line x1="62" y1="1106" x2="88" y2="1106" stroke="#B89B00" stroke-width="2.2" stroke-dasharray="6 4"/>
 <text x="98" y="1110" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#222" text-anchor="start">Correo y DNS</text>
-<text x="62" y="1136" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Producción: https://farmaclick-medifarm.duckdns.org</text>
-<text x="62" y="1150" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Dev: http://&lt;IP-VM-dev&gt; (sin balanceador)</text>
-<text x="62" y="1164" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">La VM de prod no recibe tráfico directo:</text>
-<text x="62" y="1178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">solo el balanceador llega a su puerto 80.</text></svg>
+<text x="62" y="1136" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Prod: farmaclick.farmacia-medifarm.workers.dev</text>
+<text x="62" y="1150" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">y farmaclick-medifarm.duckdns.org (acceso directo)</text>
+<text x="62" y="1164" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">Dev: http://&lt;IP-VM-dev&gt; (sin balanceador)</text>
+<text x="62" y="1178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">La VM de prod no recibe tráfico directo:</text>
+<text x="62" y="1192" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#444" text-anchor="start">solo el balanceador llega a su puerto 80.</text><path d="M307,205 C372,205 372,222 440,222" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/><circle cx="307" cy="205" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/><circle cx="440" cy="222" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/>
+<g filter="url(#sh)">
+<polygon points="1515,905 1525,895 1845,895 1835,905" fill="#FFEDA0" stroke="#B89B00" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1835,905 1845,895 1845,1005 1835,1015" fill="#FFEDA0" stroke="#B89B00" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1515" y="905" width="320" height="110" rx="2" fill="url(#g_ext)" stroke="#B89B00" stroke-width="1.5"/>
+</g>
+<text x="1526" y="922" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" fill="#555" text-anchor="start" font-style="italic">«executionEnvironment»</text>
+<text x="1526" y="937" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#1B2438" text-anchor="start" font-weight="bold">Webpay Plus (Transbank)</text>
+<text x="1526" y="952" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">webpay3gint.transbank.cl (integración)</text>
+<text x="1526" y="965.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">crear, confirmar, anular y reembolsar</text>
+<text x="1526" y="979.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#4A5163" text-anchor="start">el navegador paga en el formulario</text>
+<path d="M1008,640 L1036,640 Q1046,640 1046,650 L1046,852 Q1046,862 1056,862 L1480,862 Q1490,862 1490,872 L1490,950 L1515,950" fill="none" stroke="#1F3864" stroke-width="2.2" stroke-linecap="round"/><circle cx="1008" cy="640" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/><circle cx="1515" cy="950" r="4.5" fill="#1F3864" stroke="#fff" stroke-width="1.5"/><rect x="1403.4" y="887" width="117.2" height="36" rx="18" fill="#fff" stroke="#1F3864" stroke-width="1.3" filter="url(#sh2)"/><text x="1462" y="902" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1F3864" text-anchor="middle" font-weight="bold">«HTTPS»</text><text x="1462" y="916" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#444" text-anchor="middle">TCP 443 · Webpay</text>
+</svg>

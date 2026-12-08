@@ -98,7 +98,7 @@ export default function Pedidos() {
                     <td>{p.sucursal ?? '—'}</td>
                     <td>{p.vendedor ?? '—'}</td>
                     <td><span className={`badge text-bg-${estadoPedidoClase[p.estado] ?? 'light'}`}>{p.estado}</span></td>
-                    <td className="text-end">{money(p.total)}</td>
+                    <td className="text-end" title={Number(p.costo_despacho) > 0 ? `Productos ${money(p.total)} + despacho ${money(p.costo_despacho)}` : undefined}>{money(p.total_a_pagar ?? p.total)}</td>
                     <td className="text-nowrap text-end">
                       <Link to={`/pedidos/${p.id}`} className="btn btn-sm btn-outline-primary me-1" title="Ver"><i className="bi bi-eye" /></Link>
                       <button className="btn btn-sm btn-outline-secondary" title="Descargar comprobante"

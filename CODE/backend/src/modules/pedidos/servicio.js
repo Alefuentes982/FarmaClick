@@ -107,7 +107,10 @@ async function insertarLineas(db, pedidoId, items) {
 /**
  * Crea un pedido "Pago pendiente" con sus líneas.
  * @param d      { sucursal_id, nombre_cliente, telefono, direccion_pedido, comuna_id, items:[{producto_id,cantidad}], reservar }
- * @param ctx    { canal: 'Online' | 'Presencial', usuarioId, turnoId?, clienteId? }  (Presencial exige turnoId; lo valida la base)
+ * @param ctx    { canal: 'Online' | 'Presencial', usuarioId, turnoId?, clienteId?, vendedorId? }  (Presencial exige turnoId;
+ *               lo valida la base). vendedorId: quién atendió; por defecto usuarioId. En la tienda va vacío (HU-71).
+ * d.tipo_entrega: 'retiro' o 'despacho' en los pedidos web; vacío en los demás.
+ * d.costo_despacho: lo que se cobra por despachar (HU-78). Lo fija la tienda según la comuna; 0 en los demás pedidos.
  */
 export async function crearPedido(db, d, ctx) {
   const { rows: canal } = await db.query('SELECT id, requiere_turno FROM canal_venta WHERE nombre = $1', [ctx.canal]);
@@ -119,10 +122,11 @@ export async function crearPedido(db, d, ctx) {
   }
   const { rows } = await db.query(
     `INSERT INTO pedido (canal_venta_id, estado_pedido_id, nombre_cliente, direccion_pedido, telefono, comuna_id,
-                         cliente_id, vendedor_id, sucursal_id, turno_caja_id)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
+                         cliente_id, vendedor_id, sucursal_id, turno_caja_id, tipo_entrega, costo_despacho)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id`,
     [canal[0].id, await estadoPedidoId(db, ESTADO.PENDIENTE), d.nombre_cliente, d.direccion_pedido ?? null, d.telefono ?? null,
-      d.comuna_id ?? null, ctx.clienteId ?? null, ctx.usuarioId, d.sucursal_id, ctx.turnoId ?? null]);
+      d.comuna_id ?? null, ctx.clienteId ?? null, ctx.vendedorId !== undefined ? ctx.vendedorId : ctx.usuarioId, d.sucursal_id,
+      ctx.turnoId ?? null, d.tipo_entrega ?? null, d.costo_despacho ?? 0]);
   await insertarLineas(db, rows[0].id, d.items);
   if (d.reservar) await reservarStock(db, rows[0].id);
   return rows[0].id;
@@ -176,9 +180,42 @@ export function validarCobro({ total, pagos, efectivoId }) {
   return aPesos(esperadoC - valorEfectivoC);
 }
 
+// Efectivo recibido y vuelto (HU-91, HU-99). Se llama después de validarCobro, con los mismos pagos.
+//   - Lo recibido no puede ser menos que el efectivo a cobrar (ya redondeado).
+//   - En un pago mixto (efectivo y otro medio), si lo recibido cubre el total o el vuelto es igual o mayor que el
+//     efectivo a cobrar, el reparto no es el más conveniente, pero es el que pidió el cliente: se acepta y se marca
+//     con `sugerencia` ('todoEfectivo' o 'reajustar') para que registrarPagos verifique que la caja tenga el vuelto.
+// Devuelve { recibido, vuelto, sugerencia } en pesos, o null si no se informó lo recibido.
+export function validarEfectivoRecibido({ total, pagos, efectivoId, recibido }) {
+  if (recibido == null) return null;
+  const efectivoC = pagos.filter((x) => x.medio_pago_id === efectivoId).reduce((s, x) => s + aCentavos(x.monto), 0);
+  const otrosC = pagos.filter((x) => x.medio_pago_id !== efectivoId).reduce((s, x) => s + aCentavos(x.monto), 0);
+  const recibidoC = aCentavos(recibido);
+  if (efectivoC === 0) throw new HttpError(400, 'Solo se informa el efectivo recibido cuando hay un pago en efectivo.');
+  if (recibidoC < efectivoC) {
+    throw new HttpError(409, `El efectivo recibido (${pesos(aPesos(recibidoC))}) no alcanza para el efectivo a cobrar (${pesos(aPesos(efectivoC))}).`);
+  }
+  const vueltoC = recibidoC - efectivoC;
+  let sugerencia = null;
+  if (otrosC > 0) {
+    if (recibidoC >= redondearEfectivo(aCentavos(total))) sugerencia = 'todoEfectivo';
+    else if (vueltoC >= efectivoC) sugerencia = 'reajustar';
+  }
+  return { recibido: aPesos(recibidoC), vuelto: aPesos(vueltoC), sugerencia };
+}
+
+// Pago mixto confirmado contra la sugerencia (HU-99): el vuelto sale del efectivo que la caja ya tenía antes de esta
+// venta (el billete que entrega el cliente no se puede partir). `enCaja` es el efectivo esperado del turno según la
+// cuadratura (apertura + efectivo cobrado − efectivo devuelto). El mensaje no muestra ese monto: el cierre es ciego.
+export function validarFondosVuelto({ vuelto, enCaja }) {
+  if (aCentavos(vuelto) > aCentavos(enCaja)) {
+    throw new HttpError(409, `La caja no tiene efectivo suficiente para entregar un vuelto de ${pesos(vuelto)}. Use "Cobrar todo en efectivo" o "Reajustar", o pida un monto que permita dar vuelto.`);
+  }
+}
+
 // Registra el pago (aprobado) y pasa el pedido a "Pagado". Reserva el stock si aún no lo estaba, de modo que la
 // caja pueda crear, reservar y cobrar en una sola transacción. El efectivo se redondea (ver validarCobro).
-export async function registrarPagos(db, id, pagos) {
+export async function registrarPagos(db, id, pagos, recibido = null) {
   const p = await bloquearPedido(db, id);
   if (p.estado !== ESTADO.PENDIENTE) throw new HttpError(409, 'Solo se paga un pedido en "Pago pendiente".');
   if (aCentavos(p.total) <= 0) throw new HttpError(409, 'El pedido no tiene monto que cobrar.');
@@ -188,13 +225,29 @@ export async function registrarPagos(db, id, pagos) {
   }
   const efectivoId = medios.find((m) => m.nombre === 'Efectivo')?.id ?? null;
   const redondeo = validarCobro({ total: p.total, pagos, efectivoId });
+  const efectivo = validarEfectivoRecibido({ total: p.total, pagos, efectivoId, recibido });
+  if (efectivo?.sugerencia && efectivo.vuelto > 0) {
+    // Venta de caja: el vuelto debe salir del efectivo del turno. Fuera de un turno (pedidos) no hay caja que revisar.
+    const t = await db.query('SELECT turno_caja_id FROM pedido WHERE id = $1', [id]);
+    const turnoId = t.rows[0]?.turno_caja_id;
+    if (turnoId) {
+      const c = await db.query('SELECT fn_cierre_esperado_efectivo($1) AS en_caja', [turnoId]);
+      validarFondosVuelto({ vuelto: efectivo.vuelto, enCaja: Number(c.rows[0].en_caja) });
+    }
+  }
   if (!(await stockReservado(db, id))) await reservarStock(db, id);
   const aprobado = await db.query("SELECT id FROM estado_transaccion WHERE nombre = 'Aprobado'");
   if (!aprobado.rows[0]) throw new HttpError(500, 'Falta el estado de transacción "Aprobado".');
-  for (const x of pagos) {
+  // Lo recibido y el vuelto quedan en la línea de efectivo; si hay varias, en la primera y con el resto sumado.
+  const primera = pagos.findIndex((x) => x.medio_pago_id === efectivoId);
+  const efectivoTotal = pagos.filter((x) => x.medio_pago_id === efectivoId).reduce((s, x) => s + aCentavos(x.monto), 0);
+  for (const [i, x] of pagos.entries()) {
+    const conRecibido = efectivo && i === primera;
+    const recibidoLinea = conRecibido ? aPesos(aCentavos(x.monto) + aCentavos(efectivo.recibido) - efectivoTotal) : null;
     await db.query(
-      `INSERT INTO transaccion_pago (pedido_id, medio_pago_id, estado_transaccion_id, monto, codigo_autorizacion)
-       VALUES ($1,$2,$3,$4,$5)`, [id, x.medio_pago_id, aprobado.rows[0].id, x.monto, x.codigo_autorizacion ?? null]);
+      `INSERT INTO transaccion_pago (pedido_id, medio_pago_id, estado_transaccion_id, monto, codigo_autorizacion, monto_recibido, vuelto)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+      [id, x.medio_pago_id, aprobado.rows[0].id, x.monto, x.codigo_autorizacion ?? null, recibidoLinea, conRecibido ? efectivo.vuelto : null]);
   }
   await db.query('UPDATE pedido SET redondeo = $1, estado_pedido_id = $2 WHERE id = $3', [redondeo, await estadoPedidoId(db, ESTADO.PAGADO), id]);
 }
@@ -244,16 +297,17 @@ export async function entregarEnMostrador(db, id) {
   await db.query('UPDATE pedido SET estado_pedido_id = $1 WHERE id = $2', [await estadoPedidoId(db, ESTADO.ENTREGADO), id]);
 }
 
-// Productos vendibles con su precio y stock disponible en una sucursal (buscador del pedido y de la caja).
-// Por un canal a distancia solo se ofrecen los de condición de venta permitida online.
+// Productos vendibles con su precio, foto (HU-98) y stock disponible en una sucursal (buscador del pedido y de la caja).
+// Por un canal a distancia solo se ofrecen los de condición de venta permitida online, con el stock que la reserva
+// a distancia puede tomar (vw_stock_disponible_web, HU-93).
 export async function buscarProductosVendibles(db, { sucursalId, q, remoto, limit = 20 }) {
   const { rows } = await db.query(
-    `SELECT p.id, p.sku, p.nombre, p.precio, c.nombre AS categoria, cv.nombre AS condicion_venta,
+    `SELECT p.id, p.sku, p.nombre, p.precio, p.imagen_url, c.nombre AS categoria, cv.nombre AS condicion_venta,
             cv.permite_venta_online, COALESCE(sd.disponible, 0) AS disponible
        FROM producto p
        JOIN categoria c ON c.id = p.categoria_id
        JOIN condicion_venta cv ON cv.id = p.condicion_venta_id
-       LEFT JOIN vw_stock_disponible sd ON sd.producto_id = p.id AND sd.sucursal_id = $1
+       LEFT JOIN ${remoto ? 'vw_stock_disponible_web' : 'vw_stock_disponible'} sd ON sd.producto_id = p.id AND sd.sucursal_id = $1
       WHERE p.activo AND cv.activa AND (NOT $2::boolean OR cv.permite_venta_online)
         AND ($3::text IS NULL OR p.sku ILIKE $3 OR p.nombre ILIKE $3)
       ORDER BY (p.sku ILIKE $4) DESC, (COALESCE(sd.disponible, 0) > 0) DESC, p.nombre LIMIT $5`,
@@ -291,7 +345,7 @@ export async function detallePedido(db, id) {
             p.nombre_cliente, p.telefono, p.direccion_pedido, p.comuna_id, c.nombre AS comuna,
             e.nombre AS estado, p.estado_pedido_id, cv.nombre AS canal, cv.requiere_turno,
             p.sucursal_id, s.nombre AS sucursal, s.direccion AS sucursal_direccion, s.telefono AS sucursal_telefono,
-            p.vendedor_id, u.nombre AS vendedor, p.turno_caja_id
+            p.vendedor_id, u.nombre AS vendedor, p.turno_caja_id, p.cliente_id, p.tipo_entrega, p.costo_despacho
        FROM pedido p
        JOIN estado_pedido e ON e.id = p.estado_pedido_id
        JOIN canal_venta cv ON cv.id = p.canal_venta_id
@@ -307,7 +361,7 @@ export async function detallePedido(db, id) {
          FROM detalle_pedido d JOIN producto p ON p.id = d.producto_id LEFT JOIN regla_descuento r ON r.id = d.regla_descuento_id
         WHERE d.pedido_id = $1 ORDER BY d.nombre_producto`, [id]),
     db.query(
-      `SELECT t.id, t.fecha_transaccion, t.monto, t.codigo_autorizacion, mp.nombre AS medio_pago, et.nombre AS estado
+      `SELECT t.id, t.fecha_transaccion, t.monto, t.codigo_autorizacion, t.monto_recibido, t.vuelto, mp.nombre AS medio_pago, et.nombre AS estado
          FROM transaccion_pago t JOIN medio_pago mp ON mp.id = t.medio_pago_id JOIN estado_transaccion et ON et.id = t.estado_transaccion_id
         WHERE t.pedido_id = $1 ORDER BY t.fecha_transaccion`, [id]),
     stockReservado(db, id),
@@ -317,6 +371,8 @@ export async function detallePedido(db, id) {
     ...pedido,
     codigo: codigoPedido(pedido.numero),
     descuento_total: Number(pedido.subtotal_bruto) - Number(pedido.total),
+    // Lo que paga el cliente: los productos más el despacho (HU-78).
+    total_a_pagar: Number(pedido.total) + Number(pedido.costo_despacho ?? 0),
     lineas: lineas.rows,
     pagos: pagos.rows,
     stock_reservado: reservado,

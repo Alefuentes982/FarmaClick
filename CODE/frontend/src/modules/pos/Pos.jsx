@@ -18,6 +18,13 @@ export default function Pos() {
   const [cerrando, setCerrando] = useState(false);
   const [ventas, setVentas] = useState(null);
   const [error, setError] = useState(null);
+  const [menuCaja, setMenuCaja] = useState(false); // acciones del turno en el celular (HU-97)
+  useEffect(() => {
+    if (!menuCaja) return undefined;
+    const alTeclado = (e) => { if (e.key === 'Escape') setMenuCaja(false); };
+    document.addEventListener('keydown', alTeclado);
+    return () => document.removeEventListener('keydown', alTeclado);
+  }, [menuCaja]);
 
   const t = turno.data;
   const medios = catalogos.data?.medios_pago_caja ?? [];
@@ -56,22 +63,32 @@ export default function Pos() {
 
   return (
     <>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 p-3 bg-light border rounded">
-        <div>
+      {/* Barra del turno. En el celular (HU-97) queda en una línea: caja, ventas del turno y el botón ☰ que despliega
+          las acciones (Devolución, Ventas del turno, Configurar cajas, Cerrar turno). La hora de apertura y el efectivo
+          inicial no se usan para vender, así que en el celular no se muestran. */}
+      <div className="fc-pos-barra d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 p-3 bg-light border rounded">
+        <div className="fc-pos-caja">
           <strong>Caja {t.caja_numero}</strong> · {t.sucursal}
-          <span className="text-muted"> · abierta desde {fechaHora(t.fecha_apertura)} · efectivo inicial {money(t.monto_apertura_efectivo)}</span>
+          <span className="text-muted d-none d-md-inline"> · abierta desde {fechaHora(t.fecha_apertura)} · efectivo inicial {money(t.monto_apertura_efectivo)}</span>
         </div>
-        <div className="d-flex align-items-center gap-3">
-          <span>
+        <div className="d-flex align-items-center gap-2 gap-md-3 fc-pos-acciones">
+          <span className="fc-pos-resumen">
             <strong>{t.resumen.ventas}</strong> ventas · <strong>{money(t.resumen.total)}</strong>
             {t.resumen.devoluciones?.cantidad > 0 && (
-              <span className="text-danger"> · {t.resumen.devoluciones.cantidad} devolución(es) -{money(t.resumen.devoluciones.total)}</span>
+              <span className="text-danger d-none d-md-inline"> · {t.resumen.devoluciones.cantidad} devolución(es) -{money(t.resumen.devoluciones.total)}</span>
             )}
           </span>
-          <Slot nombre="pos.acciones" />
-          <button className="btn btn-outline-secondary btn-sm" onClick={verVentas}><i className="bi bi-list-ul me-1" />Ventas del turno</button>
-          {esJefeOAdmin(user) && <Link to="/pos/cajas" className="btn btn-outline-secondary btn-sm" title="Configurar cajas"><i className="bi bi-gear" /></Link>}
-          <button className="btn btn-warning btn-sm" onClick={() => setCerrando(true)}>Cerrar turno</button>
+          <button type="button" className="btn btn-sm btn-outline-secondary fc-pos-menu-boton d-md-none" aria-label={menuCaja ? 'Cerrar acciones de la caja' : 'Acciones de la caja'}
+            aria-expanded={menuCaja} aria-controls="fc-pos-menu" onClick={() => setMenuCaja((m) => !m)}>
+            <i className={`bi ${menuCaja ? 'bi-x-lg' : 'bi-list'}`} aria-hidden="true" />
+          </button>
+          {menuCaja && <div className="fc-menu-fondo d-md-none" onClick={() => setMenuCaja(false)} aria-hidden="true" />}
+          <div id="fc-pos-menu" className={`fc-pos-menu${menuCaja ? ' abierto' : ''}`} onClickCapture={() => setMenuCaja(false)}>
+            <Slot nombre="pos.acciones" />
+            <button className="btn btn-outline-secondary btn-sm" onClick={verVentas}><i className="bi bi-list-ul me-1" />Ventas del turno</button>
+            {esJefeOAdmin(user) && <Link to="/pos/cajas" className="btn btn-outline-secondary btn-sm" title="Configurar cajas"><i className="bi bi-gear" /><span className="d-md-none ms-1">Configurar cajas</span></Link>}
+            <button className="btn btn-warning btn-sm" onClick={() => setCerrando(true)}>Cerrar turno</button>
+          </div>
         </div>
       </div>
 

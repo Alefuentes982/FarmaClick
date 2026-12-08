@@ -76,3 +76,56 @@ test('un saldo en efectivo que se redondea a cero, o ya cubierto por otros medio
 test('varias líneas en efectivo se redondean juntas', () => {
   assert.equal(cobro(3094, [{ medio_pago_id: EF, monto: 1000 }, { medio_pago_id: EF, monto: 2090 }]), -4);
 });
+
+// ---- Efectivo recibido y vuelto (HU-91) ----
+import { validarEfectivoRecibido, validarFondosVuelto } from './servicio.js';
+
+const recibe = (total, pagos, recibido) => validarEfectivoRecibido({ total, pagos, efectivoId: EF, recibido });
+
+test('solo efectivo: registra lo recibido y el vuelto, aunque el vuelto sea grande', () => {
+  assert.deepEqual(recibe(3094, [{ medio_pago_id: EF, monto: 3090 }], 5000), { recibido: 5000, vuelto: 1910, sugerencia: null });
+  assert.deepEqual(recibe(3094, [{ medio_pago_id: EF, monto: 3090 }], 3090), { recibido: 3090, vuelto: 0, sugerencia: null });
+  assert.deepEqual(recibe(2000, [{ medio_pago_id: EF, monto: 2000 }], 10000), { recibido: 10000, vuelto: 8000, sugerencia: null });
+});
+
+test('sin efectivo recibido no se registra nada', () => {
+  assert.equal(recibe(3094, [{ medio_pago_id: EF, monto: 3090 }], null), null);
+});
+
+test('lo recibido no puede ser menos que el efectivo a cobrar', () => {
+  assert.throws(() => recibe(3094, [{ medio_pago_id: EF, monto: 3090 }], 3000), /no alcanza para el efectivo a cobrar \(\$3\.090\)/);
+});
+
+test('sin pago en efectivo no se informa efectivo recibido', () => {
+  assert.throws(() => recibe(3094, [{ medio_pago_id: TJ, monto: 3094 }], 5000), /Solo se informa el efectivo recibido/);
+});
+
+test('pago mixto: si lo recibido cubre el total, se sugiere todo en efectivo pero se acepta (HU-99)', () => {
+  // 10.000 = 6.000 con tarjeta + 4.000 en efectivo, y el cliente entrega 10.000
+  assert.deepEqual(recibe(10000, [{ medio_pago_id: TJ, monto: 6000 }, { medio_pago_id: EF, monto: 4000 }], 10000), { recibido: 10000, vuelto: 6000, sugerencia: 'todoEfectivo' });
+  // Caso real: total 6.035 = 1.040 débito + 4.995 → 5.000 en efectivo; el cliente entrega 10.000 y quiere 5.000 de vuelto
+  assert.deepEqual(recibe(6035, [{ medio_pago_id: TJ, monto: 1040 }, { medio_pago_id: EF, monto: 5000 }], 10000), { recibido: 10000, vuelto: 5000, sugerencia: 'todoEfectivo' });
+  // Total 3.094: el efectivo redondeado sería 3.090 y el cliente entrega justo eso
+  assert.equal(recibe(3094, [{ medio_pago_id: TJ, monto: 1004 }, { medio_pago_id: EF, monto: 2090 }], 3090).sugerencia, 'todoEfectivo');
+});
+
+test('pago mixto: un vuelto igual o mayor que el efectivo a cobrar sugiere reajustar pero se acepta (HU-99)', () => {
+  assert.deepEqual(recibe(10000, [{ medio_pago_id: TJ, monto: 7000 }, { medio_pago_id: EF, monto: 3000 }], 6000), { recibido: 6000, vuelto: 3000, sugerencia: 'reajustar' });
+  assert.equal(recibe(10000, [{ medio_pago_id: TJ, monto: 8000 }, { medio_pago_id: EF, monto: 2000 }], 5000).sugerencia, 'reajustar');
+  // Caso real de la caja: total 58.788 = 48.788 débito + 10.000 efectivo; entrega 20.000 y pide 10.000 de vuelto
+  assert.deepEqual(recibe(58788, [{ medio_pago_id: TJ, monto: 48788 }, { medio_pago_id: EF, monto: 10000 }], 20000), { recibido: 20000, vuelto: 10000, sugerencia: 'reajustar' });
+  assert.doesNotThrow(() => validarFondosVuelto({ vuelto: 10000, enCaja: 50000 }));
+});
+
+test('el vuelto de un pago mixto contra la sugerencia debe salir del efectivo de la caja (HU-99)', () => {
+  assert.doesNotThrow(() => validarFondosVuelto({ vuelto: 5000, enCaja: 20000 }));
+  assert.doesNotThrow(() => validarFondosVuelto({ vuelto: 5000, enCaja: 5000 }));
+  assert.throws(() => validarFondosVuelto({ vuelto: 5000, enCaja: 4990 }), /no tiene efectivo suficiente para entregar un vuelto de \$5\.000/);
+  // El mensaje no revela el efectivo esperado (cierre ciego)
+  assert.throws(() => validarFondosVuelto({ vuelto: 5000, enCaja: 4990 }), (e) => !e.message.includes('4.990'));
+});
+
+test('pago mixto coherente: se acepta con su vuelto', () => {
+  assert.deepEqual(recibe(10000, [{ medio_pago_id: TJ, monto: 6000 }, { medio_pago_id: EF, monto: 4000 }], 5000), { recibido: 5000, vuelto: 1000, sugerencia: null });
+  assert.deepEqual(recibe(3094, [{ medio_pago_id: TJ, monto: 1000 }, { medio_pago_id: EF, monto: 2090 }], 2100), { recibido: 2100, vuelto: 10, sugerencia: null });
+});

@@ -1,0 +1,44 @@
+flowchart TB
+  ini((Inicio del día))
+  subgraph C[Cajero]
+    c1[Abrir turno: caja y efectivo inicial confirmar el monto en palabras]
+    c2[Buscar productos por SKU, nombre o lector]
+    c3[Agregar al carrito y revisar la foto del último agregado]
+    c4[Elegir medios de pago e ingresar el efectivo recibido]
+    c5[Confirmar la venta]
+    c6[Entregar productos, vuelto y comprobante ver, imprimir o enviar por correo]
+    c7{¿Más clientes?}
+    c8[Contar el efectivo y cerrar el turno sin ver el esperado]
+  end
+  subgraph S[Sistema FarmaClick]
+    s1[Validar un solo turno por caja y usuario]
+    s2[Cotizar: precios, descuentos por cantidad, redondeo Ley 20.956]
+    s3[Calcular el vuelto; si el pago mixto lleva más efectivo, sugerir sin bloquear: «Cobrar todo en efectivo» o «Reajustar»]
+    s4{¿Stock y pagos válidos?}
+    s5{¿Hay vuelto en un pago mixto?}
+    s6{¿La caja tiene efectivo para el vuelto?}
+    s7[Transacción única: pedido, reserva FEFO, pagos con lo recibido y el vuelto, estado «Entregado»]
+    s8[Calcular esperado: inicial + ventas − devoluciones en efectivo]
+    s9[Registrar diferencia faltante, sobrante o cuadrado]
+  end
+  fin((Turno cerrado:<br/>pasa a revisión))
+  ini --> c1 --> s1 --> c2 --> c3 --> s2 --> c4 --> s3 --> c5 --> s4
+  s4 -- No: mensaje 409 --> c4
+  s4 -- Sí --> s5
+  s5 -- No --> s7
+  s5 -- Sí --> s6
+  s6 -- Sí --> s7
+  s6 -- "No: 409 y ROLLBACK,<br/>sin revelar el monto" --> c4
+  s7 --> c6 --> c7
+  c7 -- Sí --> c2
+  c7 -- No --> c8 --> s8 --> s9 --> fin
+  classDef caj fill:#EAF1FB,stroke:#4A72B8,color:#1F2D3D
+  classDef sis fill:#FDF0E1,stroke:#C08A4A,color:#1F2D3D
+  classDef dec fill:#FFF7D6,stroke:#C9A227,color:#1F2D3D
+  classDef ext fill:#1F3864,stroke:#1F3864,color:#FFFFFF
+  class c1,c2,c3,c4,c5,c6,c8 caj
+  class s1,s2,s3,s7,s8,s9 sis
+  class c7,s4,s5,s6 dec
+  class ini,fin ext
+  style C fill:#F3ECFA,stroke:#D9CDEA
+  style S fill:#F3ECFA,stroke:#D9CDEA

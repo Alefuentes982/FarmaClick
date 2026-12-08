@@ -1,0 +1,42 @@
+sequenceDiagram
+  autonumber
+  actor V as Cajero
+  participant S as SPA React<br/>(VentaMostrador, PanelPago)
+  participant N as Nginx<br/>(contenedor web)
+  participant A as API Express<br/>(/api/pos)
+  participant P as Servicio pedidos<br/>(núcleo de venta)
+  participant B as PostgreSQL<br/>(Supabase)
+  V->>S: Escanea o busca (SKU, nombre o lector)
+  S->>N: GET /api/pos/productos?q=...
+  N->>A: proxy /api
+  A->>B: productos vendibles + stock disponible + imagen_url
+  B-->>A: filas
+  A-->>S: lista con precio, stock y foto
+  Note over V,S: "Último agregado" muestra la foto del producto o la ilustración de su categoría (HU-98)
+  S->>A: POST /api/pos/cotizar
+  A->>B: precios y descuentos por cantidad
+  A-->>S: total y efectivo redondeado (Ley 20.956)
+  V->>S: Reparte el pago (p. ej. débito + efectivo) e ingresa el efectivo recibido
+  Note over S,A: Bloquean: falta lo recibido o no alcanza, otros medios cubren el total o saldo redondeado a $0.<br/>Solo sugieren (no bloquean): "Cobrar todo en efectivo" o "Reajustar" (HU-99)
+  V->>S: Confirma el pago
+  S->>A: POST /api/pos/ventas {items, pagos, efectivo_recibido}
+  Note over A: autenticar (token Supabase) · exigeModulo('pos') · validación zod
+  A->>B: BEGIN · set_config('app.usuario_id')
+  A->>P: exigirTurno, crearPedido
+  P->>B: INSERT pedido + detalle (triggers fijan precio y totales)
+  Note over P,B: validarCobro + validarEfectivoRecibido: calcula el vuelto y si hubo sugerencia
+  alt Pago mixto con sugerencia y vuelto
+    P->>B: SELECT fn_cierre_esperado_efectivo(turno)
+    B-->>P: efectivo del turno antes de esta venta
+    opt El efectivo no alcanza para el vuelto
+      P-->>A: 409 "La caja no tiene efectivo suficiente para entregar un vuelto de $X"
+      A->>B: ROLLBACK (no queda nada registrado)
+      A-->>S: mensaje sin revelar el monto en caja (cierre ciego)
+    end
+  end
+  P->>B: fn_reservar_pedido (FEFO, kardex «Venta»)
+  P->>B: INSERT transaccion_pago (monto, monto_recibido, vuelto) · pedido «Pagado»
+  P->>B: pedido «Entregado»
+  A->>B: COMMIT
+  A-->>S: 201 detalle del pedido (PED-000123)
+  S-->>V: Venta registrada con el vuelto · Ver / Descargar / Imprimir / Enviar
